@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--v-background);
+  --color-on-background: var(--v-on-background);
+  --color-surface: var(--v-surface);
+  --color-surface-low: var(--v-surface-low);
+  --color-surface-container: var(--v-surface-container);
+  --color-surface-high: var(--v-surface-high);
+  --color-surface-highest: var(--v-surface-highest);
+  --color-surface-lowest: var(--v-surface-lowest);
+  --color-on-surface: var(--v-on-surface);
+  --color-on-surface-variant: var(--v-on-surface-variant);
+  --color-outline: var(--v-outline);
+  --color-outline-variant: var(--v-outline-variant);
+  --color-primary: var(--v-primary);
+  --color-on-primary: var(--v-on-primary);
+  --color-primary-container: var(--v-primary-container);
+  --color-surface-tint: var(--v-surface-tint);
+  --color-secondary: var(--v-secondary);
+  --color-secondary-container: var(--v-secondary-container);
+  --color-accent-cyan: var(--v-accent-cyan);
+  --color-accent-violet: var(--v-accent-violet);
+  --color-glass: var(--v-glass);
+  --color-glass-hover: var(--v-glass-hover);
+  --color-glass-border: var(--v-glass-border);
+  --color-glass-border-hover: var(--v-glass-border-hover);
+
+  --radius-DEFAULT: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+
+  --max-width-container-max: 1280px;
+}
+
+/* Light theme (default before .dark class; system preference via next-themes) */
+:root {
+  --v-background: #f4f7f8;
+  --v-on-background: #101415;
+  --v-surface: #ffffff;
+  --v-surface-low: #eef2f3;
+  --v-surface-container: #e8ecee;
+  --v-surface-high: #dde3e5;
+  --v-surface-highest: #d0d7d9;
+  --v-surface-lowest: #ffffff;
+  --v-on-surface: #101415;
+  --v-on-surface-variant: #4a5a5c;
+  --v-outline: #6b7c7e;
+  --v-outline-variant: #c5d0d2;
+  --v-primary: #006970;
+  --v-on-primary: #ffffff;
+  --v-primary-container: #00c4d0;
+  --v-surface-tint: #008a92;
+  --v-secondary: #6700b5;
+  --v-secondary-container: #dcb8ff;
+  --v-accent-cyan: #008a92;
+  --v-accent-violet: #7701d0;
+  --v-glass: rgba(255, 255, 255, 0.72);
+  --v-glass-hover: rgba(255, 255, 255, 0.9);
+  --v-glass-border: rgba(16, 20, 21, 0.08);
+  --v-glass-border-hover: rgba(16, 20, 21, 0.16);
+  --v-mesh-cyan: rgba(0, 138, 146, 0.12);
+  --v-mesh-violet: rgba(119, 1, 208, 0.08);
+}
+
+.dark {
+  --v-background: #101415;
+  --v-on-background: #e0e3e5;
+  --v-surface: #101415;
+  --v-surface-low: #191c1e;
+  --v-surface-container: #1d2022;
+  --v-surface-high: #272a2c;
+  --v-surface-highest: #323537;
+  --v-surface-lowest: #0b0f10;
+  --v-on-surface: #e0e3e5;
+  --v-on-surface-variant: #b9cacb;
+  --v-outline: #849495;
+  --v-outline-variant: #3b494b;
+  --v-primary: #dbfcff;
+  --v-on-primary: #00363a;
+  --v-primary-container: #00f0ff;
+  --v-surface-tint: #00dbe9;
+  --v-secondary: #dcb8ff;
+  --v-secondary-container: #7701d0;
+  --v-accent-cyan: #00dbe9;
+  --v-accent-violet: #dcb8ff;
+  --v-glass: rgba(255, 255, 255, 0.03);
+  --v-glass-hover: rgba(255, 255, 255, 0.06);
+  --v-glass-border: rgba(255, 255, 255, 0.1);
+  --v-glass-border-hover: rgba(255, 255, 255, 0.2);
+  --v-mesh-cyan: rgba(0, 219, 233, 0.1);
+  --v-mesh-violet: rgba(119, 1, 208, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--v-background);
+    color: var(--v-on-background);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .mesh-gradient {
+    background-color: var(--v-background);
+    background-image:
+      radial-gradient(at 0% 0%, var(--v-mesh-cyan) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, var(--v-mesh-violet) 0px, transparent 50%);
+  }
+
+  .glass-card {
+    background: var(--v-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--v-glass-border);
+    border-top-color: var(--v-glass-border-hover);
+    border-left-color: var(--v-glass-border-hover);
+    transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: var(--v-glass-hover);
+    border-color: var(--v-glass-border-hover);
+    transform: translateY(-4px);
+  }
+
+  .btn-primary-bloom {
+    background: var(--v-primary);
+    color: var(--v-on-primary);
+    transition: box-shadow 0.3s ease, filter 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn-primary-bloom:hover {
+    box-shadow: 0 0 24px color-mix(in srgb, var(--v-accent-cyan) 45%, transparent);
+    filter: brightness(1.05);
+  }
+
+  .industry-glow-healthcare {
+    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.35);
+  }
+  .industry-glow-finance {
+    box-shadow: 0 0 30px -10px rgba(52, 211, 153, 0.35);
+  }
+  .industry-glow-hospitality {
+    box-shadow: 0 0 30px -10px rgba(251, 191, 36, 0.35);
+  }
+  .industry-glow-retail {
+    box-shadow: 0 0 30px -10px rgba(248, 113, 113, 0.35);
+  }
+  .industry-glow-education {
+    box-shadow: 0 0 30px -10px rgba(139, 92, 246, 0.35);
+  }
+  .industry-glow-manufacturing {
+    box-shadow: 0 0 30px -10px rgba(156, 163, 175, 0.35);
+  }
+  .industry-glow-default {
+    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.25);
+  }
+
+  .dark .industry-glow-healthcare {
+    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.3);
+  }
+
+  .marching-ants {
+    stroke-dasharray: 8;
+    animation: dash 30s linear infinite;
+  }
+
+  .data-pulse {
+    animation: data-pulse 4s ease-in-out infinite;
+  }
+
+  .hub-ping {
+    animation: hub-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes data-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes hub-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  75%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
