@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../constants';
 import { IndustryType } from '@/types';
-import Image from 'next/image';
+import { BrandLogo } from '../BrandLogo';
 
 export const CLIENTS = [
   { name: 'Ibom Multi Specialty Hospital', product: 'Helty', industry: 'Healthcare' },
@@ -131,7 +131,7 @@ const HubSpokeVisualizer = ({ onSelect }: { onSelect: (id: IndustryType) => void
         <IndustryCard industry={ml} onSelect={onSelect} compact />
         <div className="flex items-center justify-center">
           <div className="glass-card relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-surface-tint/25 shadow-[0_0_50px_rgba(0,219,233,0.15)]">
-            <Image src="/icon.svg" alt="Vessel hub" width={40} height={40} className="h-10 w-10" />
+            <BrandLogo size={40} className="h-10 w-10" alt="Vessel hub" />
             <div className="hub-ping absolute inset-0 rounded-full border border-surface-tint/20" />
           </div>
         </div>

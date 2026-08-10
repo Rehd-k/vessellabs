@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { ViewState } from '../../types';
-import Image from 'next/image';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   currentView?: ViewState;
@@ -35,13 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView = 'HUB', onBack }) =
     >
       <div className="mx-auto flex max-w-container-max items-center justify-between px-5 md:px-12 xl:px-20">
         <Link href="/" className="flex items-center gap-2 cursor-pointer">
-          <Image
-            src="/icon.svg"
-            alt="Vessel logo"
-            width={32}
-            height={32}
-            className="h-8 w-8"
-          />
+          <BrandLogo size={32} className="h-8 w-8" alt="Vessel logo" />
           <div className="flex flex-col">
             <span className="font-display text-xl font-bold tracking-tight text-primary leading-tight">
               Vessel

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { PRODUCT_LIST } from '../constants';
+import { BrandLogo } from '../BrandLogo';
 
 interface FooterLink {
   label: string;
@@ -45,7 +45,7 @@ const FooterSection = ({ title, links }: FooterColumn) => {
   return (
     <div className="col-span-1 md:col-span-1">
       <div className="mb-4 flex items-center gap-2 text-on-surface">
-        <Image src="/icon.svg" alt="Vessel" width={24} height={24} className="h-6 w-6" />
+        <BrandLogo size={24} className="h-6 w-6" alt="Vessel" />
         <div>
           <span className="block font-display text-lg font-bold leading-tight text-primary">Vessel</span>
           <span className="text-[10px] uppercase tracking-wide text-on-surface-variant">by Vessel Studio</span>
