@@ -25,7 +25,7 @@ const IndustryCard = ({
     <button
       type="button"
       onClick={() => onSelect(industry)}
-      className="glass-card group relative overflow-hidden rounded-2xl p-8 text-left"
+      className="glass-card glass-card-interactive group relative overflow-hidden rounded-2xl p-8 text-left"
     >
       <div className="relative z-10">
         <div
@@ -35,7 +35,7 @@ const IndustryCard = ({
         </div>
 
         <p className={`mb-1 text-lg font-bold ${config.colors.text}`}>{config.productName}</p>
-        <p className="mb-2 text-xs uppercase tracking-wider text-on-surface-variant">{config.name}</p>
+        <p className="mb-2 text-xs text-on-surface-variant">{config.name}</p>
         <p className="mb-3 text-sm font-semibold text-on-surface">{config.tagline}</p>
         <p className="mb-6 line-clamp-2 text-sm text-on-surface-variant">{config.description}</p>
 
@@ -55,12 +55,12 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
         <div className="pointer-events-none absolute inset-0 mesh-gradient opacity-80" />
         <div className="relative mx-auto max-w-container-max text-center">
           <div className="mb-8 inline-flex rounded-full border border-surface-tint/30 bg-surface-tint/10 px-4 py-2">
-            <span className="text-sm font-semibold text-surface-tint">All Aboard</span>
+            <span className="text-sm font-semibold text-surface-tint">Product demos</span>
           </div>
 
           <h1 className="mb-6 font-display text-4xl font-bold text-primary md:text-6xl">See Our Fleet in Action</h1>
           <p className="mx-auto mb-8 max-w-3xl text-xl text-on-surface-variant">
-            Choose a Vessel and explore how it navigates your industry&apos;s waters.
+            Choose a product and explore how it fits your industry.
           </p>
         </div>
       </section>
@@ -68,9 +68,9 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
       <section className="px-5 py-16 md:px-12 xl:px-20">
         <div className="mx-auto max-w-container-max">
           <div className="mb-12">
-            <h2 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">Select Your Vessel</h2>
+            <h2 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">Select a product</h2>
             <p className="text-lg text-on-surface-variant">
-              Each vessel is custom-built for its waters. Pick your vessel to get underway.
+              Each product is built for a specific industry. Pick one to get started.
             </p>
           </div>
 
@@ -87,18 +87,18 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
           {[
             {
               value: '10',
-              title: 'Industry Vessels',
+              title: 'Industry products',
               body: 'ICT tools across healthcare, hospitality, retail, and more',
             },
             {
               value: '1',
-              title: 'Experienced Crew',
-              body: 'Lagos-based crew who understand your currents and respond fast',
+              title: 'Lagos-based team',
+              body: 'A local team that understands your operations and responds quickly',
             },
             {
               value: '24h',
-              title: 'Signal Response',
-              body: 'We will signal you within 24 hours to schedule your personalized demo',
+              title: 'Response time',
+              body: 'We will contact you within 24 hours to schedule your demo',
             },
           ].map((stat) => (
             <div key={stat.title}>
@@ -112,12 +112,12 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
 
       <section className="px-5 py-16 md:px-12 xl:px-20">
         <div className="glass-card mx-auto max-w-container-max rounded-3xl px-6 py-12 text-center">
-          <h3 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">Unsure which vessel fits?</h3>
+          <h3 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">Not sure which product fits?</h3>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-on-surface-variant">
-            Tell us about your business currents and we&apos;ll steer you to the right Vessel.
+            Tell us about your business and we&apos;ll recommend the right Vessel.
           </p>
-          <Link href="/contact" className="btn-primary-bloom inline-block rounded-full px-8 py-3 font-bold">
-            Signal Our Crew
+          <Link href="/contact" className="btn-primary-bloom inline-block rounded-full px-8 py-3 font-semibold">
+            Contact us
           </Link>
         </div>
       </section>

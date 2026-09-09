@@ -51,7 +51,7 @@ function RequestDemoContent() {
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden mesh-gradient">
       <Navbar currentView={view as DemoViewState} onBack={handleBackToHub} />
 
-      <main className="grow pt-20">
+      <main id="main-content" className="grow pt-20">
         <section className={`transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
           {view === 'HUB' ? (
             <DemoHub onSelectIndustry={handleSelectIndustry} />
@@ -71,7 +71,7 @@ function RequestDemoContent() {
 
 export default function RequestDemoPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-on-surface-variant">Loading...</div>}>
       <RequestDemoContent />
     </Suspense>
   );

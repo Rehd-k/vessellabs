@@ -48,7 +48,7 @@ const FooterSection = ({ title, links }: FooterColumn) => {
         <BrandLogo size={24} className="h-6 w-6" alt="Vessel" />
         <div>
           <span className="block font-display text-lg font-bold leading-tight text-primary">Vessel</span>
-          <span className="text-[10px] uppercase tracking-wide text-on-surface-variant">by Vessel Studio</span>
+          <span className="text-xs text-on-surface-variant">by Vessel Studio</span>
         </div>
       </div>
       <p className="text-on-surface-variant">{links[0]?.label}</p>
@@ -59,7 +59,7 @@ const FooterSection = ({ title, links }: FooterColumn) => {
 export const Footer = () => {
   const productLinks: FooterLink[] = PRODUCT_LIST.map((p) => ({
     label: p.productName,
-    href: `/request-demo?product=${p.slug}`,
+    href: `/?product=${p.slug}`,
   }));
 
   const companyLinks: FooterLink[] = [

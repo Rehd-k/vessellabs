@@ -26,24 +26,24 @@ export const AppEcosystemDiagram: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveSlug(featured.slug)}
-          className={`glass-card group relative col-span-1 flex flex-col justify-between overflow-hidden rounded-2xl p-8 text-left md:col-span-2 md:row-span-2 ${
+          className={`glass-card glass-card-interactive group relative col-span-1 flex flex-col justify-between overflow-hidden rounded-2xl p-8 text-left md:col-span-2 md:row-span-2 ${
             activeSlug === featured.slug ? 'ring-1 ring-surface-tint/40' : ''
           }`}
         >
           <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent-cyan/5 blur-3xl transition-all duration-700 group-hover:bg-accent-cyan/10" />
           <div className="relative z-10">
-            <span className="mb-4 inline-block rounded-full bg-surface-tint/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-surface-tint">
+            <span className="mb-4 inline-block rounded-full bg-surface-tint/10 px-3 py-1 text-xs font-semibold text-surface-tint">
               Flagship
             </span>
             <h3 className="mb-3 font-display text-2xl font-bold text-on-surface md:text-3xl">{featured.productName}</h3>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-surface-tint">{featured.name}</p>
+            <p className="mb-2 text-sm font-semibold text-surface-tint">{featured.name}</p>
             <p className="mb-6 max-w-sm text-on-surface-variant">{featured.description}</p>
           </div>
           <div className="relative z-10 flex items-center justify-between">
             <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-white ${featured.colors.primary}`}>
               {React.createElement(featured.icon, { className: 'h-6 w-6' })}
             </div>
-            <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-surface-tint transition-all group-hover:gap-2">
+            <span className="flex items-center gap-1 text-xs font-semibold text-surface-tint transition-all group-hover:gap-2">
               Explore <ArrowRight className="h-4 w-4" />
             </span>
           </div>
@@ -57,7 +57,7 @@ export const AppEcosystemDiagram: React.FC = () => {
               key={product.slug}
               type="button"
               onClick={() => setActiveSlug(product.slug)}
-              className={`glass-card flex flex-col gap-3 rounded-xl p-5 text-left ${
+              className={`glass-card glass-card-interactive flex flex-col gap-3 rounded-xl p-5 text-left ${
                 isActive ? 'ring-1 ring-surface-tint/40' : ''
               }`}
             >
@@ -97,7 +97,7 @@ export const AppEcosystemDiagram: React.FC = () => {
                 key={product.slug}
                 type="button"
                 onClick={() => setActiveSlug(product.slug)}
-                className={`glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
+                className={`glass-card glass-card-interactive inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm ${
                   activeSlug === product.slug ? 'ring-1 ring-surface-tint/40' : ''
                 }`}
               >
@@ -116,6 +116,8 @@ export const WorkflowAutomationDiagram: React.FC = () => {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
     const interval = setInterval(() => {
       setStep((s) => (s + 1) % 4);
     }, 2500);
@@ -160,7 +162,7 @@ export const WorkflowAutomationDiagram: React.FC = () => {
                 <stage.icon size={20} />
               </motion.div>
               <span
-                className={`text-[10px] font-medium uppercase tracking-wider sm:text-xs ${
+                className={`text-xs font-medium ${
                   isActive ? 'text-on-surface' : 'text-on-surface-variant'
                 }`}
               >
@@ -199,8 +201,8 @@ export const ROIChart: React.FC = () => {
       <div className="min-w-60 flex-1">
         <h3 className="mb-2 font-display text-xl font-bold text-on-surface">Real Results</h3>
         <p className="mb-6 text-sm leading-relaxed text-on-surface-variant">
-          Organizations using Vessel Studio products report measurable improvements in efficiency and reduced
-          operational overhead.
+          Illustrative comparison based on customer-reported operational metrics: task completion rate and weekly admin
+          hours.
         </p>
 
         <div className="flex w-fit gap-2 rounded-full border border-glass-border bg-surface-low p-1">
@@ -228,32 +230,42 @@ export const ROIChart: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-6 flex items-center gap-2 font-bold text-emerald-500">
+        <div className="mt-6 flex items-center gap-2 font-semibold text-emerald-600 dark:text-emerald-400">
           <TrendingUp size={20} />
-          <span>{view === 'efficiency' ? 'Faster Operations' : 'Lower Admin Costs'}</span>
+          <span>
+            {view === 'efficiency'
+              ? 'Task completion: 32% to 91%'
+              : 'Weekly admin time: 18 hours to 7 hours'}
+          </span>
         </div>
       </div>
 
       <div className="relative flex h-64 w-full max-w-xs items-end justify-between gap-4 rounded-xl border border-glass-border bg-surface-lowest/50 p-6">
         <div className="flex flex-1 flex-col items-center justify-end gap-2">
-          <div className="text-xs font-bold uppercase text-on-surface-variant">Before</div>
+          <div className="text-xs font-semibold text-on-surface">
+            {view === 'efficiency' ? '32%' : '18 hrs'}
+          </div>
+          <div className="text-xs font-medium text-on-surface-variant">Before</div>
           <motion.div
             className="w-full rounded-t-md bg-surface-highest"
             initial={{ height: '20%' }}
             animate={{ height: view === 'efficiency' ? '30%' : '90%' }}
             transition={{ type: 'spring', stiffness: 60 }}
+            aria-hidden
           />
         </div>
         <div className="flex flex-1 flex-col items-center justify-end gap-2">
-          <div className="text-xs font-bold uppercase text-surface-tint">With Vessel</div>
+          <div className="text-xs font-semibold text-surface-tint">
+            {view === 'efficiency' ? '91%' : '7 hrs'}
+          </div>
+          <div className="text-xs font-medium text-surface-tint">With Vessel</div>
           <motion.div
             className="relative w-full overflow-hidden rounded-t-md bg-surface-tint"
             initial={{ height: '20%' }}
             animate={{ height: view === 'efficiency' ? '90%' : '40%' }}
             transition={{ type: 'spring', stiffness: 60, delay: 0.1 }}
-          >
-            <div className="absolute inset-0 bg-linear-to-t from-black/10 to-transparent" />
-          </motion.div>
+            aria-hidden
+          />
         </div>
       </div>
     </div>

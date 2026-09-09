@@ -11,8 +11,8 @@ export const AutomationSection = () => {
             <WorkflowAutomationDiagram />
           </div>
           <div className="order-1 lg:order-2">
-            <div className="mb-6 inline-block rounded-full border border-surface-tint/30 bg-surface-tint/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-surface-tint">
-              Autopilot Engaged
+            <div className="mb-6 inline-block rounded-full border border-surface-tint/30 bg-surface-tint/10 px-3 py-1 text-xs font-semibold text-surface-tint">
+              Workflow automation
             </div>
             <h2 className="mb-6 font-display text-3xl font-bold text-primary md:text-4xl">
               Smooth Sailing Workflows

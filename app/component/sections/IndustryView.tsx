@@ -28,10 +28,10 @@ const IndustryHero = ({
           <button
             type="button"
             onClick={onBack}
-            className="mt-2 flex items-center text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+            className="mt-2 flex min-h-11 items-center text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
-            Back to Fleet
+            Back to products
           </button>
           <SectionBadge className={`mt-4 border border-glass-border ${config.colors.badge}`}>
             {config.productName} — for {config.name}
@@ -45,7 +45,7 @@ const IndustryHero = ({
               href={`/request-demo?product=${config.slug}`}
               className="btn-primary-bloom inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
             >
-              Request Passage on {config.productName}
+              Request a demo
             </Link>
             <div className="flex items-center gap-2 px-4 py-3 text-sm text-on-surface-variant">
               <Shield className="h-4 w-4 text-surface-tint" /> Enterprise Secure
@@ -134,7 +134,7 @@ const FeaturesGrid = ({ config }: { config: (typeof INDUSTRIES)[keyof typeof IND
               href={`/request-demo?product=${config.slug}`}
               className="btn-primary-bloom relative z-10 inline-flex min-h-11 items-center rounded-full px-6 py-2 text-sm font-bold"
             >
-              All Aboard
+              Request a demo
             </Link>
           </div>
         </div>

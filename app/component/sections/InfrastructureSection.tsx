@@ -30,8 +30,8 @@ export const InfrastructureSection = () => {
             <div className="absolute bottom-6 left-6 right-6 rounded-lg border border-glass-border bg-surface/80 p-4 backdrop-blur text-on-surface">
               <div className="mb-2 flex items-center gap-2">
                 <div className="data-pulse h-2 w-2 rounded-full bg-emerald-500" />
-                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                  Vessel Standards
+                <span className="text-xs font-semibold text-on-surface-variant">
+                  Vessel standards
                 </span>
               </div>
               <div className="font-mono text-sm">Seaworthy · Secure · Nigerian-built</div>
@@ -39,8 +39,8 @@ export const InfrastructureSection = () => {
           </div>
         </div>
         <div className="md:col-span-6">
-          <div className="mb-6 inline-block rounded-full border border-glass-border bg-surface-low px-3 py-1 text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            How We Build
+          <div className="mb-6 inline-block rounded-full border border-glass-border bg-surface-low px-3 py-1 text-xs font-semibold text-on-surface-variant">
+            How we build
           </div>
           <h2 className="mb-6 font-display text-3xl font-bold text-primary md:text-4xl">
             Seaworthy Engineering You Can Trust

@@ -49,7 +49,7 @@ export const HealthcareDemo: React.FC = () => {
                 <div className="text-xs text-slate-500">{p.room} • {p.time}</div>
               </div>
             </div>
-            <span className={`px-2 py-1 rounded-full text-[10px] uppercase font-bold tracking-wide ${
+            <span className={`px-2 py-1 rounded-full text-xs uppercase font-bold tracking-wide ${
               p.status === 'Critical' ? 'bg-red-100 text-red-700' : 
               p.status === 'Stable' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
             }`}>
@@ -133,7 +133,7 @@ export const SupermarketDemo: React.FC = () => {
        <div className="p-4 border-b border-slate-100 bg-rose-50/30">
         <div className="flex justify-between items-center">
             <h3 className="font-bold text-slate-800">Inventory Velocity</h3>
-            <span className="px-2 py-0.5 rounded text-[10px] bg-rose-100 text-rose-700 font-bold uppercase">Live</span>
+            <span className="px-2 py-0.5 rounded text-xs bg-rose-100 text-rose-700 font-bold uppercase">Live</span>
         </div>
       </div>
       <div className="flex-1 p-2">
@@ -208,10 +208,10 @@ export const DistributionDemo: React.FC = () => {
                     <Truck className={`h-4 w-4 ${activeRoute === route ? 'text-indigo-400' : 'text-slate-500'}`} />
                     <div>
                         <div className="text-xs font-bold text-slate-300">Route #{2040 + route}</div>
-                        <div className="text-[10px] text-slate-500">ETA: {10 + route} mins</div>
+                        <div className="text-xs text-slate-500">ETA: {10 + route} mins</div>
                     </div>
                 </div>
-                {activeRoute === route && <div className="text-[10px] text-indigo-300 font-mono">TRACKING</div>}
+                {activeRoute === route && <div className="text-xs text-indigo-300 font-mono">TRACKING</div>}
             </div>
         ))}
       </div>
@@ -239,7 +239,7 @@ export const AccountingDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-sky-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">Monthly Reconciliation</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-sky-100 text-sky-700 font-bold uppercase">3/4 Done</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-700 font-bold uppercase">3/4 Done</span>
         </div>
       </div>
       <div className="flex-1 p-2 overflow-auto">
@@ -257,7 +257,7 @@ export const AccountingDemo: React.FC = () => {
                 <td className="py-3 pl-2 font-medium text-slate-700">{t.vendor}</td>
                 <td className="py-3 font-mono text-slate-900">${t.amount.toFixed(2)}</td>
                 <td className="py-3 text-right pr-2">
-                  <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${
+                  <span className={`px-2 py-1 rounded-full text-xs font-bold uppercase ${
                     t.status === 'Reconciled' ? 'bg-emerald-100 text-emerald-700' :
                     t.status === 'Pending' ? 'bg-amber-100 text-amber-700' :
                     'bg-red-100 text-red-700'
@@ -288,7 +288,7 @@ export const EducationDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-violet-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">Class Performance</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-violet-100 text-violet-700 font-bold uppercase">Period 4</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-violet-100 text-violet-700 font-bold uppercase">Period 4</span>
         </div>
       </div>
       <div className="flex-1 p-2 overflow-auto">
@@ -340,7 +340,7 @@ export const RetailDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-emerald-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">POS Transactions</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-700 font-bold uppercase">Live</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-emerald-100 text-emerald-700 font-bold uppercase">Live</span>
         </div>
       </div>
       <div className="flex-1 p-2 overflow-auto">
@@ -385,7 +385,7 @@ export const ManufacturingDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-indigo-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">Work Order Status</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-100 text-indigo-700 font-bold uppercase">2/4 Active</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-indigo-100 text-indigo-700 font-bold uppercase">2/4 Active</span>
         </div>
       </div>
       <div className="flex-1 p-4 space-y-3 overflow-auto">
@@ -393,7 +393,7 @@ export const ManufacturingDemo: React.FC = () => {
           <div key={wo.id} className="border border-slate-100 rounded-lg p-3 hover:shadow-sm transition-shadow">
             <div className="flex justify-between items-center mb-2">
               <span className="font-medium text-slate-700 text-sm">{wo.product}</span>
-              <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
+              <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${
                 wo.status === 'Complete' ? 'bg-emerald-100 text-emerald-700' :
                 wo.status === 'Quality Check' ? 'bg-amber-100 text-amber-700' :
                 wo.status === 'In Progress' ? 'bg-blue-100 text-blue-700' :
@@ -432,7 +432,7 @@ export const RealEstateDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-cyan-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">Active Listings</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-cyan-100 text-cyan-700 font-bold uppercase">Portfolio</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-cyan-100 text-cyan-700 font-bold uppercase">Portfolio</span>
         </div>
       </div>
       <div className="flex-1 p-2 overflow-auto">
@@ -452,7 +452,7 @@ export const RealEstateDemo: React.FC = () => {
                 <td className="py-3 font-mono font-bold text-slate-900">{p.price}</td>
                 <td className="py-3 text-center text-slate-600">{p.beds}</td>
                 <td className="py-3 text-right pr-2">
-                  <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${
+                  <span className={`px-2 py-1 rounded-full text-xs font-bold uppercase ${
                     p.status === 'Sold' ? 'bg-emerald-100 text-emerald-700' :
                     p.status === 'Pending' ? 'bg-amber-100 text-amber-700' :
                     'bg-sky-100 text-sky-700'
@@ -483,7 +483,7 @@ export const LogisticsDemo: React.FC = () => {
       <div className="p-4 border-b border-slate-100 bg-amber-50/30">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-slate-800">Shipment Tracking</h3>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-700 font-bold uppercase">4 Active</span>
+          <span className="px-2 py-0.5 rounded text-xs bg-amber-100 text-amber-700 font-bold uppercase">4 Active</span>
         </div>
       </div>
       <div className="flex-1 p-4 space-y-3 overflow-auto">
@@ -491,7 +491,7 @@ export const LogisticsDemo: React.FC = () => {
           <div key={s.id} className="border border-slate-100 rounded-lg p-3 hover:shadow-sm transition-shadow">
             <div className="flex justify-between items-center mb-2">
               <span className="font-mono font-bold text-slate-700 text-sm">{s.tracking}</span>
-              <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
+              <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${
                 s.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' :
                 s.status === 'Out for Delivery' ? 'bg-blue-100 text-blue-700' :
                 s.status === 'In Transit' ? 'bg-amber-100 text-amber-700' :

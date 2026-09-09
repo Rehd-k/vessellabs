@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { DemoFormData, IndustryType } from '@/types';
 import { PRODUCT_LIST } from '@/app/component/constants';
 import { Send, AlertCircle } from 'lucide-react';
+import { fieldClass } from '@/app/component/UIComponents';
 
 interface DemoFormProps {
   industry: IndustryType;
@@ -96,8 +97,8 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
   return (
     <div className="glass-card mx-auto w-full max-w-2xl rounded-2xl p-8">
-      <h2 className="mb-2 font-display text-3xl font-bold text-on-surface">Request Passage (Demo)</h2>
-      <p className="mb-8 text-on-surface-variant">Our crew will reach out within 24 hours to schedule your personalized walkthrough.</p>
+      <h2 className="mb-2 font-display text-3xl font-bold text-on-surface">Request a demo</h2>
+      <p className="mb-8 text-on-surface-variant">We&apos;ll reach out within 24 hours to schedule your walkthrough.</p>
 
       {error && (
         <div className="mb-6 flex items-start gap-3 rounded-lg border border-red-400/30 bg-red-500/10 p-4">
@@ -108,7 +109,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
       {success && (
         <div className="mb-6 rounded-lg border border-emerald-400/30 bg-emerald-500/10 p-4">
-          <p className="font-medium text-emerald-500">Welcome aboard! Request submitted. Our crew will signal you shortly.</p>
+          <p className="font-medium text-emerald-500">Thanks — your request was submitted. We&apos;ll be in touch shortly.</p>
         </div>
       )}
 
@@ -124,7 +125,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             value={formData.fullName}
             onChange={handleChange}
             required
-            className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={fieldClass}
             placeholder="John Doe"
           />
         </div>
@@ -140,7 +141,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             value={formData.company}
             onChange={handleChange}
             required
-            className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={fieldClass}
             placeholder="Your Company Inc."
           />
         </div>
@@ -157,7 +158,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+              className={fieldClass}
               placeholder="john@example.com"
             />
           </div>
@@ -172,7 +173,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
               value={formData.phone}
               onChange={handleChange}
               required
-              className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+              className={fieldClass}
               placeholder="+234 812 076 6716"
             />
           </div>
@@ -180,7 +181,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
         <div>
           <label htmlFor="product" className="mb-2 block text-sm font-medium text-on-surface">
-            Vessel of Interest *
+            Product of interest *
           </label>
           <select
             id="product"
@@ -188,9 +189,9 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             value={formData.product}
             onChange={handleChange}
             required
-            className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={fieldClass}
           >
-            <option value="">Select a vessel...</option>
+            <option value="">Select a product...</option>
             {PRODUCT_LIST.map((p) => (
               <option key={p.slug} value={p.slug}>
                 {p.productName} — {p.name}
@@ -208,7 +209,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             name="companySize"
             value={formData.companySize}
             onChange={handleChange}
-            className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={fieldClass}
           >
             <option value="">Select company size...</option>
             <option value="1-10">1-10 employees</option>
@@ -222,7 +223,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
         <div>
           <label htmlFor="challenges" className="mb-2 block text-sm font-medium text-on-surface">
-            What rough seas are you currently navigating? (Operational challenges)
+            What operational challenges are you facing?
           </label>
           <textarea
             id="challenges"
@@ -230,7 +231,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             value={formData.challenges}
             onChange={handleChange}
             rows={4}
-            className="w-full resize-none rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={`${fieldClass} resize-none`}
             placeholder="Tell us about the specific challenges you're facing..."
           />
         </div>
@@ -244,7 +245,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             name="timeline"
             value={formData.timeline}
             onChange={handleChange}
-            className="w-full rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={fieldClass}
           >
             <option value="within_30_days">Within 30 days</option>
             <option value="1-3_months">1-3 months</option>
@@ -256,7 +257,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
         <div>
           <label htmlFor="message" className="mb-2 block text-sm font-medium text-on-surface">
-            Logbook notes (Additional info)
+            Additional information
           </label>
           <textarea
             id="message"
@@ -264,7 +265,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             value={formData.message}
             onChange={handleChange}
             rows={3}
-            className="w-full resize-none rounded-lg border border-glass-border bg-surface-low px-4 py-3 text-on-surface transition-all focus:border-surface-tint focus:outline-none focus:ring-1 focus:ring-surface-tint"
+            className={`${fieldClass} resize-none`}
             placeholder="Anything else you'd like us to know?"
           />
         </div>
@@ -275,7 +276,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
           className="btn-primary-bloom flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-bold disabled:opacity-60"
         >
           <Send className="h-5 w-5" />
-          {isLoading ? 'Submitting...' : 'Request Passage'}
+          {isLoading ? 'Submitting...' : 'Request a demo'}
         </button>
 
         <p className="text-center text-xs text-on-surface-variant">

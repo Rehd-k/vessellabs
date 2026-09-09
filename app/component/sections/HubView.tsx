@@ -26,19 +26,6 @@ const GLOW_CLASS: Partial<Record<IndustryType, string>> = {
   [IndustryType.MANUFACTURING]: 'industry-glow-manufacturing',
 };
 
-const ACCENT_TEXT: Partial<Record<IndustryType, string>> = {
-  [IndustryType.HEALTHCARE]: 'text-cyan-500 dark:text-surface-tint',
-  [IndustryType.ACCOUNTING]: 'text-emerald-500',
-  [IndustryType.HOSPITALITY]: 'text-amber-500',
-  [IndustryType.RETAIL]: 'text-rose-400',
-  [IndustryType.SUPERMARKETS]: 'text-rose-400',
-  [IndustryType.EDUCATION]: 'text-violet-400',
-  [IndustryType.MANUFACTURING]: 'text-slate-400',
-  [IndustryType.DISTRIBUTION]: 'text-indigo-400',
-  [IndustryType.LOGISTICS]: 'text-amber-600',
-  [IndustryType.RealEstate]: 'text-cyan-600',
-};
-
 const HUB_FEATURED: IndustryType[] = [
   IndustryType.HEALTHCARE,
   IndustryType.ACCOUNTING,
@@ -59,13 +46,13 @@ const IndustryCard = ({
 }) => {
   const Icon = industry.icon;
   const glow = GLOW_CLASS[industry.id] ?? 'industry-glow-default';
-  const accent = ACCENT_TEXT[industry.id] ?? 'text-surface-tint';
+  const accent = industry.colors.text;
 
   return (
     <button
       type="button"
       onClick={() => onSelect(industry.id)}
-      className={`glass-card group flex h-full w-full cursor-pointer flex-col rounded-xl text-left ${glow} ${
+      className={`glass-card glass-card-interactive group flex h-full w-full cursor-pointer flex-col rounded-xl text-left ${glow} ${
         compact ? 'p-4' : 'p-5'
       }`}
     >
@@ -77,7 +64,7 @@ const IndustryCard = ({
         >
           <Icon className={compact ? 'h-4 w-4' : 'h-5 w-5'} />
         </span>
-        <p className={`font-bold uppercase tracking-widest ${accent} ${compact ? 'text-[10px]' : 'text-xs'}`}>
+        <p className={`font-semibold ${accent} ${compact ? 'text-xs' : 'text-sm'}`}>
           {industry.name}
         </p>
       </div>
@@ -154,7 +141,7 @@ const IndustryGrid = ({ onSelect }: { onSelect: (id: IndustryType) => void }) =>
             Our Fleet
           </h2>
           <p className="mx-auto max-w-2xl text-on-surface-variant">
-            Dedicated ICT tools for each industry. Choose a vessel to see how it navigates operational challenges.
+            Dedicated ICT tools for each industry. Choose a product to see how it addresses operational challenges.
           </p>
         </div>
 
@@ -184,18 +171,17 @@ const TrustedBySection = () => {
   return (
     <section className="border-y border-glass-border bg-surface-low/40 py-12">
       <div className="mx-auto max-w-container-max px-5 md:px-12 xl:px-20">
-        <p className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-on-surface-variant">
-          Trusted by Crews Across Nigeria
+        <p className="mb-8 text-center text-sm font-semibold text-on-surface-variant">
+          Trusted by teams across Nigeria
         </p>
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-4">
           {CLIENTS.map((client) => (
-            <div key={client.name} className="glass-card flex flex-col items-center rounded-xl p-4 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-high text-lg font-bold text-on-surface">
-                {client.name.charAt(0)}
-              </div>
-              <p className="text-sm font-semibold text-on-surface">{client.name}</p>
-              <p className="mt-1 text-xs text-on-surface-variant">Sailing with {client.product}</p>
-            </div>
+            <p key={client.name} className="text-sm font-medium text-on-surface">
+              {client.name}
+              <span className="mt-0.5 block text-xs font-normal text-on-surface-variant">
+                {client.product}
+              </span>
+            </p>
           ))}
         </div>
       </div>

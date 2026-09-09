@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Handshake, TrendingUp, Globe, Award, Zap, Users } from 'lucide-react';
+import Link from 'next/link';
 import { SecondaryPageShell } from '../component/SecondaryPageShell';
 
 interface PartnerType {
@@ -227,9 +228,12 @@ export default function PartnersPage() {
           <p className="mb-8 text-xl text-on-surface-variant">
             Let&apos;s discuss how we can work together to create mutual success.
           </p>
-          <button type="button" className="btn-primary-bloom rounded-full px-8 py-3 font-semibold">
-            Apply for Partnership
-          </button>
+          <Link
+            href="/contact?subject=Partnership%20inquiry"
+            className="btn-primary-bloom inline-flex rounded-full px-8 py-3 font-semibold"
+          >
+            Apply for partnership
+          </Link>
         </div>
       </section>
     </SecondaryPageShell>

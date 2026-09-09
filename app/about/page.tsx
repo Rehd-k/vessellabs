@@ -28,7 +28,7 @@ export default function AboutPage() {
     <SecondaryPageShell>
       <section className="px-5 pb-16 pt-8 md:px-12 xl:px-20">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-surface-tint">Vessel Studio</p>
+          <p className="mb-4 text-sm font-semibold text-surface-tint">Vessel Studio</p>
           <h1 className="mb-6 font-display text-4xl font-bold text-primary sm:text-5xl md:text-6xl">
             About the Vessel
           </h1>
@@ -86,11 +86,11 @@ export default function AboutPage() {
                   <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-glass-border bg-surface-high text-3xl font-bold text-surface-tint">
                     {member.initials}
                   </div>
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-glass-border bg-surface-lowest px-2 py-0.5 text-[10px] uppercase tracking-wider text-on-surface-variant">
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-glass-border bg-surface-lowest px-2 py-0.5 text-xs text-on-surface-variant">
                     Photo coming soon
                   </span>
                 </div>
-                <p className="mb-1 text-xs font-bold uppercase tracking-widest text-surface-tint">{member.rank}</p>
+                <p className="mb-1 text-xs font-semibold text-surface-tint">{member.rank}</p>
                 <h3 className="mb-2 font-display text-2xl font-bold text-on-surface">{member.name}</h3>
                 <p className="mb-6 text-sm text-on-surface-variant">{member.tagline}</p>
                 <p className="text-xs italic text-on-surface-variant">Social links coming soon</p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
               {DECK_RANKS.map((rank) => (
                 <span
                   key={rank}
-                  className="rounded-full border border-glass-border bg-surface-low px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                  className="rounded-full border border-glass-border bg-surface-low px-3 py-1.5 text-xs font-semibold text-on-surface-variant"
                 >
                   {rank}
                 </span>
@@ -127,8 +127,8 @@ export default function AboutPage() {
             {PRODUCT_LIST.map((p) => (
               <Link
                 key={p.slug}
-                href={`/request-demo?product=${p.slug}`}
-                className="glass-card rounded-xl p-4 text-center"
+                href={`/?product=${p.slug}`}
+                className="glass-card glass-card-interactive rounded-xl p-4 text-center"
               >
                 <p className="text-sm font-bold text-on-surface">{p.productName}</p>
                 <p className="mt-1 text-xs text-on-surface-variant">{p.name}</p>
@@ -205,13 +205,13 @@ export default function AboutPage() {
           <p className="mb-8 text-lg text-on-surface-variant">See the Vessel built for your industry&apos;s waters.</p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Link href="/careers" className="btn-primary-bloom rounded-full px-8 py-3 font-semibold">
-              Join the Crew
+              View careers
             </Link>
             <Link
               href="/request-demo"
               className="rounded-full border border-glass-border-hover bg-glass px-8 py-3 font-semibold text-on-surface transition-all hover:bg-glass-hover"
             >
-              Request Passage
+              Request a demo
             </Link>
           </div>
         </div>

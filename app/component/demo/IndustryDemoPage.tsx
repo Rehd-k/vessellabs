@@ -38,6 +38,7 @@ const MediaCard = ({
         <div className="absolute inset-0 flex items-center justify-center bg-surface-high">
           <button
             type="button"
+            aria-label={isPlaying ? 'Pause preview' : 'Play preview'}
             onClick={() => setIsPlaying(!isPlaying)}
             className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full transition-transform group-hover:scale-110 ${industryColor}`}
           >
@@ -55,7 +56,7 @@ const MediaCard = ({
     <div className="glass-card flex aspect-video flex-col overflow-hidden rounded-xl">
       <div className="flex flex-1 items-center justify-center bg-surface-low">
         <div className="text-center">
-          <p className="mb-2 text-4xl">📸</p>
+          <p className="mb-2 text-4xl text-on-surface-variant">Screenshot</p>
           <p className="text-sm text-on-surface-variant">{media.alt}</p>
         </div>
       </div>
@@ -79,10 +80,10 @@ export const IndustryDemoPage: React.FC<IndustryDemoPageProps> = ({ config, onBa
           <button
             type="button"
             onClick={onBack}
-            className="mb-8 flex items-center text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+            className="mb-8 flex min-h-11 items-center text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
-            Back to Fleet
+            Back to products
           </button>
 
           <div className="max-w-3xl">
@@ -101,7 +102,7 @@ export const IndustryDemoPage: React.FC<IndustryDemoPageProps> = ({ config, onBa
         <div className="mx-auto max-w-container-max">
           <div className="mb-12">
             <h2 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">
-              Why Board {config.productName}?
+              Why {config.productName}?
             </h2>
             <p className="text-lg text-on-surface-variant">
               Purpose-built advantages for the {config.name.toLowerCase()} industry
@@ -160,10 +161,10 @@ export const IndustryDemoPage: React.FC<IndustryDemoPageProps> = ({ config, onBa
         <div className="mx-auto max-w-container-max">
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">
-              Request Passage on {config.productName}
+              Request a {config.productName} demo
             </h2>
             <p className="mx-auto max-w-2xl text-lg text-on-surface-variant">
-              Share your details and our crew will signal you within 24 hours to coordinate your walkthrough.
+              Share your details and we&apos;ll contact you within 24 hours to schedule a walkthrough.
             </p>
           </div>
 

@@ -3,22 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 
-import React, { Suspense, useRef } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, RoundedBox, Torus, Environment, Stars, Line, Cylinder } from '@react-three/drei';
 import * as THREE from 'three';
 
 const ModuleBlock = ({ position, color, delay }: { position: [number, number, number]; color: string; delay: number }) => {
   const ref = useRef<THREE.Mesh>(null);
+  const reducedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedRef.current = mq.matches;
+    const onChange = () => {
+      reducedRef.current = mq.matches;
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useFrame((state) => {
-    if (ref.current) {
-      const t = state.clock.getElapsedTime();
-      // Gentle bobbing
-      ref.current.position.y = position[1] + Math.sin(t + delay) * 0.1;
-      ref.current.rotation.x = t * 0.1 + delay;
-      ref.current.rotation.y = t * 0.15;
-    }
+    if (reducedRef.current || !ref.current) return;
+    const t = state.clock.getElapsedTime();
+    ref.current.position.y = position[1] + Math.sin(t + delay) * 0.1;
+    ref.current.rotation.x = t * 0.1 + delay;
+    ref.current.rotation.y = t * 0.15;
   });
 
   return (
@@ -47,12 +56,22 @@ const ConnectionLines = () => {
 
 const AbstractNetwork = () => {
   const ref = useRef<THREE.Group>(null);
+  const reducedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedRef.current = mq.matches;
+    const onChange = () => {
+      reducedRef.current = mq.matches;
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useFrame((state) => {
-    if (ref.current) {
-      const t = state.clock.getElapsedTime();
-      ref.current.rotation.y = t * 0.05;
-    }
+    if (reducedRef.current || !ref.current) return;
+    const t = state.clock.getElapsedTime();
+    ref.current.rotation.y = t * 0.05;
   });
 
   return (
@@ -68,6 +87,16 @@ const AbstractNetwork = () => {
 }
 
 export const HeroScene: React.FC = () => {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
       <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
@@ -75,7 +104,7 @@ export const HeroScene: React.FC = () => {
         <pointLight position={[10, 10, 10]} intensity={1.5} color="#3B82F6" />
         <pointLight position={[-10, -10, -5]} intensity={1} color="#06B6D4" />
 
-        <Float speed={2} rotationIntensity={0.2} floatIntensity={0.5}>
+        <Float speed={reduced ? 0 : 2} rotationIntensity={reduced ? 0 : 0.2} floatIntensity={reduced ? 0 : 0.5}>
           {/* Central Hub */}
           <ModuleBlock position={[0, 0, 0]} color="#3B82F6" delay={0} />
 
@@ -94,6 +123,16 @@ export const HeroScene: React.FC = () => {
 };
 
 export const ServerScene: React.FC = () => {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <div className="w-full h-full absolute inset-0">
       <Canvas camera={{ position: [0, 2, 5], fov: 40 }}>
@@ -101,10 +140,9 @@ export const ServerScene: React.FC = () => {
         <spotLight position={[5, 10, 5]} angle={0.5} penumbra={1} intensity={2} color="#3B82F6" />
         <pointLight position={[-5, 0, -5]} intensity={0.5} color="#06B6D4" />
         <Suspense fallback={null}>
-          {/* <Environment preset="studio" /> */}
         </Suspense>
 
-        <Float rotationIntensity={0.2} floatIntensity={0.2} speed={1}>
+        <Float rotationIntensity={reduced ? 0 : 0.2} floatIntensity={reduced ? 0 : 0.2} speed={reduced ? 0 : 1}>
           <group position={[0, -1, 0]}>
             {/* Abstract Server Rack / Tech Stack */}
             {[0, 1, 2, 3].map((i) => (
@@ -122,7 +160,7 @@ export const ServerScene: React.FC = () => {
             </Cylinder>
 
             {/* Floating data particles around it */}
-            <Float speed={4} rotationIntensity={1} floatIntensity={2}>
+            <Float speed={reduced ? 0 : 4} rotationIntensity={reduced ? 0 : 1} floatIntensity={reduced ? 0 : 2}>
               <RoundedBox args={[0.2, 0.2, 0.2]} position={[1.5, 2, 0]}><meshStandardMaterial color="#06B6D4" /></RoundedBox>
               <RoundedBox args={[0.2, 0.2, 0.2]} position={[-1.5, 0.5, 1]}><meshStandardMaterial color="#3B82F6" /></RoundedBox>
             </Float>

@@ -8,7 +8,9 @@ export function SecondaryPageShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden mesh-gradient">
       <Navbar currentView="HUB" />
-      <main className="grow pt-24">{children}</main>
+      <main id="main-content" className="grow pt-24">
+        {children}
+      </main>
       <Footer />
     </div>
   );
