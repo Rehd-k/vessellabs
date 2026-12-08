@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "abandoned_configurations": {
       "model": "AbandonedConfiguration",
@@ -3349,12 +3349,12 @@
               "uniques": [
                 {
                   "columns": [
-                    "publicId"
+                    "paystackReference"
                   ]
                 },
                 {
                   "columns": [
-                    "paystackReference"
+                    "publicId"
                   ]
                 }
               ]
@@ -5323,10 +5323,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "343a66ebf56e0cb49b65e4e543eef5ab0d2889f5a1e988ca706c587ff7a4d706"
+    "storageHash": "b143e908bbc7b7e31087b54fe878882fb96c04983f8baed740e8472257793fbb"
   },
   "execution": {
-    "executionHash": "6dac944a9cc1d8f9144058d303c5c1a26638cf9a4bd2b0fb4fa3673837610df1",
+    "executionHash": "47bff0745ab2112a1c9da03c5f9af05fcc43b7dcc5aa39a110b1b664b0600793",
     "mutations": {
       "defaults": [
         {
@@ -5612,37 +5612,28 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {

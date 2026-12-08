@@ -18,7 +18,8 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@prisma/orm-postgres": "^8.0.0-rc.25",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.2",
     "dotenv": "^18.0.10",
