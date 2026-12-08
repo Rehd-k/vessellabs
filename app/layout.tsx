@@ -1,33 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import ChatBubble from "./component/ChatBubble";
-import { ThemeProvider } from "./component/ThemeProvider";
+import ContactFab from "./component/ContactFab";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Vessel — ICT Solutions to Chart Your Business Course",
-  description: "Vessel delivers ICT solutions and a dedicated software fleet — Helty, Avira Suite, Shelf Sense, Super Staff, and more. Docked in Lagos, Nigeria.",
+  title: "Vessel — Technology that takes you further",
+  description:
+    "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
+  openGraph: {
+    title: "Vessel — Technology that takes you further",
+    description:
+      "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
+    siteName: "Vessel",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vessel — Technology that takes you further",
+    description:
+      "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
+  },
   icons: {
     icon: [
-      { url: '/icon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon.png', type: 'image/png' },
+      { url: "/icon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png" },
     ],
   },
 };
@@ -38,17 +51,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} font-sans antialiased`}
+        className={`${manrope.variable} ${plexMono.variable} ${inter.variable} font-sans antialiased`}
       >
-        <ThemeProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          {children}
-          <ChatBubble />
-        </ThemeProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        {children}
+        <ContactFab />
       </body>
     </html>
   );

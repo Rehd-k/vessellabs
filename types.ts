@@ -2,6 +2,8 @@ import { LucideIcon } from 'lucide-react';
 
 export enum IndustryType {
   HEALTHCARE = 'HEALTHCARE',
+  DIAGNOSTICS = 'DIAGNOSTICS',
+  PHARMACY = 'PHARMACY',
   HOSPITALITY = 'HOSPITALITY',
   SUPERMARKETS = 'SUPERMARKETS',
   DISTRIBUTION = 'DISTRIBUTION',
@@ -10,7 +12,7 @@ export enum IndustryType {
   RETAIL = 'RETAIL',
   LOGISTICS = 'LOGISTICS',
   MANUFACTURING = 'MANUFACTURING',
-  RealEstate = 'REALESTATE'
+  RealEstate = 'REALESTATE',
 }
 
 export interface IndustryConfig {

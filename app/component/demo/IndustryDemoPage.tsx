@@ -69,7 +69,7 @@ const MediaCard = ({
 
 export const IndustryDemoPage: React.FC<IndustryDemoPageProps> = ({ config, onBack }) => {
   return (
-    <div className="w-full">
+    <div className="band-sequence w-full">
       <section className="relative overflow-hidden px-5 py-16 md:px-12 md:py-24 xl:px-20">
         <div
           className={`absolute inset-0 bg-linear-to-br ${config.colors.gradientFrom} ${config.colors.gradientTo} opacity-20`}

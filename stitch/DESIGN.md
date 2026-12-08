@@ -1,30 +1,37 @@
 ---
 name: Vessel Integration System
 colors:
-  surface: '#101415'
-  surface-dim: '#101415'
-  surface-bright: '#363a3b'
-  surface-container-lowest: '#0b0f10'
-  surface-container-low: '#191c1e'
-  surface-container: '#1d2022'
-  surface-container-high: '#272a2c'
-  surface-container-highest: '#323537'
-  on-surface: '#e0e3e5'
-  on-surface-variant: '#b9cacb'
-  inverse-surface: '#e0e3e5'
-  inverse-on-surface: '#2d3133'
-  outline: '#849495'
-  outline-variant: '#3b494b'
-  surface-tint: '#00dbe9'
-  primary: '#dbfcff'
-  on-primary: '#00363a'
-  primary-container: '#00f0ff'
-  on-primary-container: '#006970'
-  inverse-primary: '#006970'
-  secondary: '#dcb8ff'
-  on-secondary: '#480081'
-  secondary-container: '#7701d0'
-  on-secondary-container: '#dcb7ff'
+  midnight-navy: '#071725'
+  deep-ocean: '#102C40'
+  vessel-teal: '#39D6C1'
+  ice-white: '#F4F8FA'
+  mist-grey: '#A9BBC7'
+  mist-on-ice: '#4E6574'
+  horizon-gold: '#D7B77A'
+  surface: '#102C40'
+  surface-dim: '#071725'
+  surface-bright: '#F4F8FA'
+  surface-container-lowest: '#071725'
+  surface-container-low: '#0C2434'
+  surface-container: '#143448'
+  surface-container-high: '#1A4056'
+  surface-container-highest: '#234E66'
+  on-surface: '#F4F8FA'
+  on-surface-variant: '#A9BBC7'
+  inverse-surface: '#F4F8FA'
+  inverse-on-surface: '#071725'
+  outline: '#6D8796'
+  outline-variant: '#1E4558'
+  surface-tint: '#39D6C1'
+  primary: '#F4F8FA'
+  on-primary: '#071725'
+  primary-container: '#39D6C1'
+  on-primary-container: '#071725'
+  inverse-primary: '#071725'
+  secondary: '#D7B77A'
+  on-secondary: '#071725'
+  secondary-container: '#D7B77A'
+  on-secondary-container: '#071725'
   tertiary: '#f6f4ff'
   on-tertiary: '#2e303a'
   tertiary-container: '#d8d8e5'
@@ -33,39 +40,42 @@ colors:
   on-error: '#690005'
   error-container: '#93000a'
   on-error-container: '#ffdad6'
-  primary-fixed: '#7df4ff'
-  primary-fixed-dim: '#00dbe9'
-  on-primary-fixed: '#002022'
-  on-primary-fixed-variant: '#004f54'
-  secondary-fixed: '#efdbff'
-  secondary-fixed-dim: '#dcb8ff'
-  on-secondary-fixed: '#2c0051'
-  on-secondary-fixed-variant: '#6700b5'
+  primary-fixed: '#39D6C1'
+  primary-fixed-dim: '#2BB8A6'
+  on-primary-fixed: '#071725'
+  on-primary-fixed-variant: '#071725'
+  secondary-fixed: '#D7B77A'
+  secondary-fixed-dim: '#C4A56A'
+  on-secondary-fixed: '#071725'
+  on-secondary-fixed-variant: '#071725'
   tertiary-fixed: '#e1e1ef'
   tertiary-fixed-dim: '#c5c5d2'
   on-tertiary-fixed: '#191b24'
   on-tertiary-fixed-variant: '#454651'
-  background: '#101415'
-  on-background: '#e0e3e5'
-  surface-variant: '#323537'
+  background: '#071725'
+  on-background: '#F4F8FA'
+  surface-variant: '#102C40'
+  ice-background: '#F4F8FA'
+  ice-on-background: '#071725'
 typography:
   display-lg:
-    fontFamily: Geist
+    fontFamily: Manrope
     fontSize: 64px
-    fontWeight: '700'
-    lineHeight: '1.1'
+    fontWeight: '600'
+    lineHeight: '1.05'
     letterSpacing: -0.03em
   display-lg-mobile:
-    fontFamily: Geist
+    fontFamily: Manrope
     fontSize: 40px
-    fontWeight: '700'
+    fontWeight: '600'
     lineHeight: '1.1'
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: Geist
+    fontFamily: Manrope
     fontSize: 32px
     fontWeight: '600'
     lineHeight: '1.2'
+    letterSpacing: -0.03em
   body-lg:
     fontFamily: Inter
     fontSize: 18px
@@ -75,15 +85,15 @@ typography:
     fontFamily: Inter
     fontSize: 16px
     fontWeight: '400'
-    lineHeight: '1.5'
+    lineHeight: '1.6'
   label-caps:
-    fontFamily: Geist
+    fontFamily: IBM Plex Mono
     fontSize: 12px
-    fontWeight: '600'
+    fontWeight: '500'
     lineHeight: '1.0'
-    letterSpacing: 0.1em
+    letterSpacing: 0.14em
   code:
-    fontFamily: Geist
+    fontFamily: IBM Plex Mono
     fontSize: 14px
     fontWeight: '400'
     lineHeight: '1.5'
@@ -107,26 +117,30 @@ spacing:
 
 ## Brand & Style
 
-This design system is built to evoke a sense of "Invisible Power"—the feeling of complex infrastructure operating with effortless, fluid precision. It targets enterprise CTOs and lead architects who value technical sophistication and high-fidelity execution.
+Vessel should feel like a fusion of a high-end technology company, luxury maritime, modern architectural visualisation, sophisticated software, and immersive digital storytelling.
 
-The aesthetic direction is **Futuristic Glassmorphism**. We move away from flat, static interfaces toward a layered, atmospheric environment. The UI should feel like a high-end command center: dark, immersive, and illuminated by the "data glow" of integrations. Every element should feel like it is floating in a deep, three-dimensional space, utilizing light refraction and subtle motion to indicate connectivity and flow.
+The page alternates between deep ocean bands and bright ice bands. Ocean bands carry the immersive moments. Ice bands carry reading, product grids, and proof. An entire page of dark backgrounds, glowing elements, and 3D objects is too much.
+
+Glass, glow, and 3D stay inside ocean bands and stay quiet. Ice bands are flat, bright, and architectural. Horizon Gold appears only as a rare premium accent.
 
 ## Colors
 
-The palette is anchored in a "Deep Space" hierarchy. The primary background is a near-black navy (`#05060B`), providing maximum contrast for the electric accents.
+- **Midnight Navy `#071725`:** ocean band backgrounds.
+- **Deep Ocean `#102C40`:** cards and secondary surfaces on ocean bands.
+- **Vessel Teal `#39D6C1`:** interactive highlights, links, focus, and primary buttons.
+- **Ice White `#F4F8FA`:** ice band backgrounds.
+- **Mist Grey `#A9BBC7`:** secondary text on ocean. On ice, use `#4E6574` so body copy stays readable.
+- **Horizon Gold `#D7B77A`:** very occasional premium accent. Never a large fill or a primary button.
 
-- **Primary (Electric Blue):** Used for active states, primary actions, and "flow" indicators. It represents the data moving through the system.
-- **Secondary (Vibrant Violet):** Used for complex logic paths and brand moments.
-- **Gradients:** The signature "Integration Gradient" blends the primary and secondary colors. It should be used sparingly for high-impact areas like progress bars, active connectors, and decorative borders.
-- **Surface Tints:** Surfaces are not solid; they are semi-transparent charcoal layers that allow background blurs to create depth.
+There is no site-wide light/dark theme. Bands carry the contrast. The fixed navbar is Midnight Navy so it stays readable over both bands.
 
 ## Typography
 
-The typography in this design system emphasizes technical clarity and modern minimalism.
+Large, confident type. Generous whitespace. Excellent readability.
 
-- **Geist** is utilized for headlines and functional labels. Its precise, geometric construction mirrors the developer-centric nature of the product. Use tighter letter-spacing for large display type to create a "locked-in" architectural feel.
-- **Inter** handles all body copy. It is selected for its exceptional legibility on dark backgrounds and its neutral character, which balances the expressive headlines.
-- **Monospace Influence:** Lean into the technical aspects by using Geist for numerical data and status labels, giving the UI a slight "terminal" aesthetic without becoming full-on retro-brutalist.
+- **Manrope** for headings. Tight tracking, weight 600–700.
+- **Inter** for body copy.
+- **IBM Plex Mono** for technical labels, status, and code.
 
 ## Layout & Spacing
 
@@ -139,14 +153,12 @@ The layout follows a **Fluid Grid** model with generous "breathing room" to ensu
 
 ## Elevation & Depth
 
-Depth is achieved through **Optical Refraction** rather than traditional drop shadows.
+Depth stays quiet. Glass belongs on ocean bands. Ice bands use flat white surfaces and a hairline navy border.
 
-- **The Glass Layer:** Use `backdrop-filter: blur(20px)` combined with a subtle white stroke (1px at 10% opacity) on the top and left edges to simulate light hitting a glass edge.
-- **Z-Axis Hierarchy:**
-    - **Level 0 (Background):** Deep charcoal with subtle radial gradients of violet/blue in the corners.
-    - **Level 1 (Cards):** Semi-transparent surfaces (`rgba(255,255,255, 0.03)`).
-    - **Level 2 (Popovers/Modals):** Darker, more opaque glass with a prominent `40px` blur and a thin electric-blue outer glow.
-- **Inner Glows:** Instead of shadows, use subtle inner shadows (1-2px) to give elements a "carved" or "etched" look into the glass.
+- **Ocean glass:** `backdrop-filter: blur(20px)` on Deep Ocean at about 70% opacity, with a 1px ice edge.
+- **Ice surfaces:** solid white cards on Ice White. No glow.
+- **Level 0:** Midnight Navy on ocean bands, Ice White on ice bands. A faint teal wash is enough. Gold stays rare.
+- **Popovers:** Midnight Navy glass. Focus rings use Vessel Teal.
 
 ## Shapes
 
@@ -165,11 +177,11 @@ The centerpiece of this design system. These feature a glassmorphic background, 
 These are larger vertical containers that use icon-heavy headers. Each industry (e.g., Fintech, Logistics) is assigned a subtle accent color tint (e.g., Emerald for Fintech) that permeates the glass surface.
 
 ### Buttons
-- **Primary:** Solid gradient fill with a white text label. On hover, it gains a "bloom" effect (a soft, blurred outer glow in the primary color).
-- **Secondary:** Ghost style with a 1px white-to-transparent border and a glass background.
+- **Primary:** Solid Vessel Teal with Midnight Navy text. Hover lifts it with a short teal shadow, not a bloom.
+- **Secondary:** Ghost style with a 1px border and a glass or white background, matching the band it sits on.
 
 ### Input Fields
-Dark, recessed fields with `10%` opacity. On focus, the border transitions to the Electric Blue gradient, and a faint glow illuminates the typed text.
+Recessed fields in the band's surface colour. On focus, the border becomes Vessel Teal.
 
 ### Connection Lines
 SVG-based fluid lines that use a "marching ants" animation or a moving gradient to represent active data flow between integration cards.

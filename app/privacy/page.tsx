@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    <SecondaryPageShell>
+    <SecondaryPageShell rhythm="ice">
       <style>{`
         @keyframes slideDown {
           from {
@@ -201,7 +201,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="glass-card mb-8 rounded-xl p-8">
             <p className="mb-2 text-on-surface-variant">privacy@jointhevessel.com</p>
-            <p className="text-on-surface-variant">Vessel Studio, Lekki, Lagos, Nigeria</p>
+            <p className="text-on-surface-variant">Vessel Studio, Uyo, Akwa Ibom State, Nigeria</p>
           </div>
           <Link href="/contact" className="btn-primary-bloom inline-block rounded-full px-8 py-3 font-semibold">
             Contact Us

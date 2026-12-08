@@ -6,16 +6,18 @@ import { SectionBadge } from '../UIComponents';
 
 export const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
-      <div className="pointer-events-none absolute inset-0 mesh-gradient opacity-90" />
-      <div className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent-cyan/10 blur-3xl" />
-      <div className="pointer-events-none absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-accent-violet/10 blur-3xl" />
+    <section className="band-ocean relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <div className="pointer-events-none absolute inset-0 mesh-gradient" />
+      <div className="pointer-events-none absolute top-1/4 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-accent-cyan/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-12">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-on-surface sm:text-4xl md:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
+        <p className="mb-6 font-mono text-xs font-medium tracking-[0.18em] text-horizon uppercase">
+          Vessel Studio
+        </p>
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.05]">
           ICT solutions to help your business navigate and grow
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base text-on-surface-variant sm:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant md:text-xl">
           Vessel delivers ICT solutions across industries — systems, integration, and a dedicated software
           fleet including Helty, Avira Suite, Shelf Sense, and Super Staff.
         </p>

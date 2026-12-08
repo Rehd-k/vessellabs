@@ -2,12 +2,13 @@ import Link from 'next/link';
 
 export const CTASection = () => {
   return (
-    <section className="border-t border-glass-border py-16 md:py-24">
+    <section className="band-ice py-20 md:py-28">
       <div className="mx-auto max-w-container-max px-5 text-center md:px-12 xl:px-20">
-        <div className="glass-card relative overflow-hidden rounded-3xl px-6 py-14 md:px-12">
-          <div className="pointer-events-none absolute -top-20 -left-20 h-64 w-64 rounded-full bg-accent-cyan/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-accent-violet/10 blur-3xl" />
-          <h2 className="relative mb-6 font-display text-3xl font-bold text-primary md:text-5xl">Ready to set sail?</h2>
+        <div className="glass-card relative overflow-hidden rounded-3xl px-6 py-16 md:px-12 md:py-20">
+          <p className="relative mb-4 font-mono text-xs font-medium tracking-[0.18em] text-horizon uppercase">
+            Set a course
+          </p>
+          <h2 className="relative mb-6 font-display text-4xl font-semibold text-primary md:text-6xl">Ready to set sail?</h2>
           <p className="relative mx-auto mb-10 max-w-2xl text-lg text-on-surface-variant md:text-xl">
             Tell us about your industry and we&apos;ll show you the Vessel built for it.
           </p>

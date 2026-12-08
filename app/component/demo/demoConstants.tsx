@@ -673,5 +673,47 @@ export const DEMO_CONFIGS: Record<IndustryType, IndustryDemoConfig> = {
         caption: 'Seamless multi-carrier operations management'
       }
     ]
-  }
+  },
+  [IndustryType.DIAGNOSTICS]: {
+    ...INDUSTRIES[IndustryType.DIAGNOSTICS],
+    advantages: [
+      {
+        title: 'Faster turnaround',
+        description: 'Streamlined sample-to-result workflows reduce delays for referring clinicians.',
+        icon: Clock,
+      },
+      {
+        title: 'Imaging-ready',
+        description: 'Support ultrasound, X-ray, and advanced modalities when your centre grows.',
+        icon: Activity,
+      },
+      {
+        title: 'Billing clarity',
+        description: 'HMO and B2B portals keep receivables organised.',
+        icon: DollarSign,
+      },
+    ],
+    media: [],
+  },
+  [IndustryType.PHARMACY]: {
+    ...INDUSTRIES[IndustryType.PHARMACY],
+    advantages: [
+      {
+        title: 'Expiry control',
+        description: 'Batch and expiry tracking across every shelf and branch.',
+        icon: Shield,
+      },
+      {
+        title: 'Dispensing speed',
+        description: 'Sales and prescription fulfilment without inventory surprises.',
+        icon: Zap,
+      },
+      {
+        title: 'Multi-branch stock',
+        description: 'See inventory across locations before you reorder.',
+        icon: BarChart3,
+      },
+    ],
+    media: [],
+  },
 };

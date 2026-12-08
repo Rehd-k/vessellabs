@@ -117,7 +117,7 @@ const HubSpokeVisualizer = ({ onSelect }: { onSelect: (id: IndustryType) => void
 
         <IndustryCard industry={ml} onSelect={onSelect} compact />
         <div className="flex items-center justify-center">
-          <div className="glass-card relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-surface-tint/25 shadow-[0_0_50px_rgba(0,219,233,0.15)]">
+            <div className="glass-card relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-surface-tint/30 shadow-[0_18px_40px_-24px_rgba(7,23,37,0.45)]">
             <BrandLogo size={40} className="h-10 w-10" alt="Vessel hub" />
             <div className="hub-ping absolute inset-0 rounded-full border border-surface-tint/20" />
           </div>
@@ -137,7 +137,7 @@ const IndustryGrid = ({ onSelect }: { onSelect: (id: IndustryType) => void }) =>
     <section id="products" className="relative z-10 py-16 md:py-24">
       <div className="mx-auto max-w-container-max px-5 md:px-12 xl:px-20">
         <div className="mb-12 text-center md:mb-16">
-          <h2 className="mb-4 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          <h2 className="mb-4 font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl">
             Our Fleet
           </h2>
           <p className="mx-auto max-w-2xl text-on-surface-variant">

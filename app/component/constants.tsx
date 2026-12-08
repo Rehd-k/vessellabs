@@ -17,33 +17,72 @@ import {
   Factory,
   Building2,
   Ship,
+  FlaskConical,
+  Pill,
 } from 'lucide-react';
 import { IndustryConfig, IndustryType } from '../../types';
+
+const brandColors = {
+  primary: 'bg-button',
+  secondary: 'bg-surface-low',
+  text: 'text-surface-tint',
+  badge: 'bg-surface-container text-surface-tint',
+  border: 'border-glass-border',
+  gradientFrom: 'from-[#071725]',
+  gradientTo: 'to-[#102C40]',
+};
 
 export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
   [IndustryType.HEALTHCARE]: {
     id: IndustryType.HEALTHCARE,
-    productName: "Helty",
-    slug: "helty",
-    appDomain: "helty.app",
-    name: "Healthcare",
-    tagline: "Clinical Precision & Patient Safety",
-    description: "Purpose-built hospital and clinic software for patient intake, staff management, and regulatory compliance.",
-    colors: {
-      primary: "bg-teal-600 dark:bg-teal-500",
-      secondary: "bg-teal-50 dark:bg-teal-950/60",
-      text: "text-teal-700 dark:text-teal-300",
-      badge: "bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-200",
-      border: "border-teal-200 dark:border-teal-800",
-      gradientFrom: "from-teal-900",
-      gradientTo: "to-slate-900"
-    },
+    productName: 'Helty',
+    slug: 'helty',
+    appDomain: 'helty.app',
+    name: 'Healthcare',
+    tagline: 'Hospital and clinic operations',
+    description:
+      'Purpose-built hospital and clinic software for patient intake, clinical workflows, and regulatory compliance.',
+    colors: brandColors,
     icon: Stethoscope,
     features: [
-      { title: "Patient Vitals Sync", description: "Real-time integration with IoT monitoring devices.", icon: Activity },
-      { title: "Staff Rostering", description: "AI-driven shift management to prevent burnout.", icon: Users },
-      { title: "Compliance Audit", description: "Automated logging for regulatory standards.", icon: ShieldCheck }
-    ]
+      { title: 'Patient Vitals Sync', description: 'Real-time integration with IoT monitoring devices.', icon: Activity },
+      { title: 'Staff Rostering', description: 'AI-driven shift management to prevent burnout.', icon: Users },
+      { title: 'Compliance Audit', description: 'Automated logging for regulatory standards.', icon: ShieldCheck },
+    ],
+  },
+  [IndustryType.DIAGNOSTICS]: {
+    id: IndustryType.DIAGNOSTICS,
+    productName: 'Helty Diagnostics',
+    slug: 'helty-diagnostics',
+    appDomain: 'helty.app',
+    name: 'Diagnostics',
+    tagline: 'Laboratory and imaging operations',
+    description:
+      'Laboratory, collection centre, and diagnostic imaging workflows with result delivery and billing.',
+    colors: brandColors,
+    icon: FlaskConical,
+    features: [
+      { title: 'Sample Lifecycle', description: 'Registration through result release.', icon: Activity },
+      { title: 'Imaging Ready', description: 'Ultrasound, X-ray, CT/MRI capable workflows.', icon: Package },
+      { title: 'HMO Billing', description: 'B2B and HMO portals when you need them.', icon: ShieldCheck },
+    ],
+  },
+  [IndustryType.PHARMACY]: {
+    id: IndustryType.PHARMACY,
+    productName: 'Helty Pharmacy',
+    slug: 'helty-pharmacy',
+    appDomain: 'helty.app',
+    name: 'Pharmacy',
+    tagline: 'Dispensing, inventory, and compliance',
+    description:
+      'Pharmacy sales, dispensing, batch and expiry tracking, and multi-branch stock visibility.',
+    colors: brandColors,
+    icon: Pill,
+    features: [
+      { title: 'Dispensing', description: 'Sales and prescription fulfilment.', icon: Pill },
+      { title: 'Expiry Control', description: 'Batch and expiry tracking across locations.', icon: Tag },
+      { title: 'Procurement', description: 'Supplier and purchase-order management.', icon: Package },
+    ],
   },
   [IndustryType.HOSPITALITY]: {
     id: IndustryType.HOSPITALITY,
@@ -53,15 +92,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Hospitality",
     tagline: "Five-Star Service Automation",
     description: "Complete hospitality management for hotels, restaurants, and venues — bookings, tables, staff, and guest experience in one dedicated suite.",
-    colors: {
-      primary: "bg-amber-500 dark:bg-amber-500",
-      secondary: "bg-amber-50 dark:bg-amber-950/60",
-      text: "text-amber-700 dark:text-amber-300",
-      badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-200",
-      border: "border-amber-200 dark:border-amber-800",
-      gradientFrom: "from-amber-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Hotel,
     features: [
       { title: "Table Optimization", description: "Smart seating algorithms to maximize cover.", icon: Utensils },
@@ -77,15 +108,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Supermarkets",
     tagline: "High-Volume Retail Velocity",
     description: "Supermarket operations software built for high-frequency transactions — checkout speed, shelf inventory, and loss prevention.",
-    colors: {
-      primary: "bg-rose-600 dark:bg-rose-500",
-      secondary: "bg-rose-50 dark:bg-rose-950/60",
-      text: "text-rose-700 dark:text-rose-300",
-      badge: "bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200",
-      border: "border-rose-200 dark:border-rose-800",
-      gradientFrom: "from-rose-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Store,
     features: [
       { title: "Flash Sales Engine", description: "Deploy dynamic pricing updates across all terminals instantly.", icon: Zap },
@@ -101,15 +124,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Distribution",
     tagline: "Logistics at Light Speed",
     description: "Wholesale and distribution software with end-to-end visibility from warehouse to doorstep.",
-    colors: {
-      primary: "bg-indigo-600 dark:bg-indigo-500",
-      secondary: "bg-indigo-50 dark:bg-indigo-950/60",
-      text: "text-indigo-700 dark:text-indigo-300",
-      badge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/70 dark:text-indigo-200",
-      border: "border-indigo-200 dark:border-indigo-800",
-      gradientFrom: "from-indigo-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Truck,
     features: [
       { title: "Fleet Telematics", description: "Live GPS and vehicle health monitoring.", icon: Activity },
@@ -125,15 +140,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Accounting",
     tagline: "Financial Clarity & Compliance",
     description: "Dedicated accounting software for reconciliation, expense workflows, and audit-ready reporting.",
-    colors: {
-      primary: "bg-sky-600 dark:bg-sky-500",
-      secondary: "bg-sky-50 dark:bg-sky-950/60",
-      text: "text-sky-700 dark:text-sky-300",
-      badge: "bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-200",
-      border: "border-sky-200 dark:border-sky-800",
-      gradientFrom: "from-sky-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Calculator,
     features: [
       { title: "Automated Reconciliation", description: "Match bank feeds and invoices instantly to close books faster.", icon: Zap },
@@ -149,15 +156,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Education",
     tagline: "Connected Learning & Campus Operations",
     description: "Campus and workforce management for schools and universities — attendance, scheduling, and staff operations.",
-    colors: {
-      primary: "bg-violet-600 dark:bg-violet-500",
-      secondary: "bg-violet-50 dark:bg-violet-950/60",
-      text: "text-violet-700 dark:text-violet-300",
-      badge: "bg-violet-100 text-violet-800 dark:bg-violet-900/70 dark:text-violet-200",
-      border: "border-violet-200 dark:border-violet-800",
-      gradientFrom: "from-violet-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: GraduationCap,
     features: [
       { title: "Smart Curriculum Planner", description: "Create adaptive learning paths and auto-schedule classes.", icon: Activity },
@@ -173,15 +172,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Retail",
     tagline: "Omnichannel Commerce, Personalized",
     description: "Retail software that unifies inventory, POS, and customer loyalty for seamless in-store and online shopping.",
-    colors: {
-      primary: "bg-emerald-600 dark:bg-emerald-500",
-      secondary: "bg-emerald-50 dark:bg-emerald-950/60",
-      text: "text-emerald-700 dark:text-emerald-300",
-      badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-200",
-      border: "border-emerald-200 dark:border-emerald-800",
-      gradientFrom: "from-emerald-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: ShoppingBag,
     features: [
       { title: "Unified Inventory", description: "Sync stock across channels and push low-stock alerts.", icon: BarChart3 },
@@ -197,15 +188,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Manufacturing",
     tagline: "Precision Production & Throughput",
     description: "Manufacturing software for shop-floor scheduling, quality control, and predictive maintenance.",
-    colors: {
-      primary: "bg-slate-700 dark:bg-slate-500",
-      secondary: "bg-slate-100 dark:bg-slate-900/60",
-      text: "text-slate-700 dark:text-slate-300",
-      badge: "bg-slate-200 text-slate-800 dark:bg-slate-800/70 dark:text-slate-200",
-      border: "border-slate-300 dark:border-slate-700",
-      gradientFrom: "from-indigo-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Factory,
     features: [
       { title: "Work Order Orchestration", description: "Sequence tasks and materials to meet delivery SLAs.", icon: Activity },
@@ -221,15 +204,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Real Estate",
     tagline: "Properties Managed, Tenants Delighted",
     description: "Property management software for listings, leasing, and maintenance across your portfolio.",
-    colors: {
-      primary: "bg-cyan-600 dark:bg-cyan-500",
-      secondary: "bg-cyan-50 dark:bg-cyan-950/60",
-      text: "text-cyan-700 dark:text-cyan-300",
-      badge: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/70 dark:text-cyan-200",
-      border: "border-cyan-200 dark:border-cyan-800",
-      gradientFrom: "from-cyan-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Building2,
     features: [
       { title: "Listing Syndication", description: "Publish properties and track inquiries from a single dashboard.", icon: Activity },
@@ -245,15 +220,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     name: "Logistics",
     tagline: "Real-Time Delivery & Supply Chain Resilience",
     description: "Logistics software to coordinate carriers, optimize loads, and deliver live tracking to customers.",
-    colors: {
-      primary: "bg-orange-600 dark:bg-orange-500",
-      secondary: "bg-orange-50 dark:bg-orange-950/60",
-      text: "text-orange-700 dark:text-orange-300",
-      badge: "bg-orange-100 text-orange-800 dark:bg-orange-900/70 dark:text-orange-200",
-      border: "border-orange-200 dark:border-orange-800",
-      gradientFrom: "from-amber-900",
-      gradientTo: "to-slate-900"
-    },
+    colors: brandColors,
     icon: Ship,
     features: [
       { title: "Dynamic Load Planning", description: "Maximize truck utilization with constraint-aware load builds.", icon: Package },

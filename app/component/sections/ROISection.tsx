@@ -2,7 +2,7 @@ import { ROIChart } from "../Diagrams";
 
 export const ROISection = () => {
   return (
-    <section id="growth" className="py-16 md:py-24">
+    <section id="growth" className="band-ice py-20 md:py-28">
       <div className="mx-auto max-w-container-max px-5 md:px-12 xl:px-20">
         <div className="mx-auto mb-12 max-w-4xl text-center md:mb-16">
           <h2 className="mb-6 font-display text-3xl font-bold text-primary md:text-4xl">

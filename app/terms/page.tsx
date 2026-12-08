@@ -135,7 +135,7 @@ export default function TermsOfServicePage() {
     {
       title: '10. Governing Law',
       content:
-        'These Terms of Service are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. You agree to submit to the exclusive jurisdiction of the courts located in Lagos, Nigeria.',
+        'These Terms of Service are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. You agree to submit to the exclusive jurisdiction of the courts located in Uyo, Akwa Ibom State, Nigeria.',
     },
     {
       title: '11. Severability',
@@ -150,12 +150,12 @@ export default function TermsOfServicePage() {
     {
       title: '13. Contact Information',
       content:
-        'If you have any questions about these Terms of Service, please contact us at legal@jointhevessel.com or write to us at Vessel Studio, Lekki, Lagos, Nigeria.',
+        'If you have any questions about these Terms of Service, please contact us at legal@jointhevessel.com or write to us at Vessel Studio, Uyo, Akwa Ibom State, Nigeria.',
     },
   ];
 
   return (
-    <SecondaryPageShell>
+    <SecondaryPageShell rhythm="ice">
       <style>{`
         @keyframes slideDown {
           from {
@@ -209,7 +209,7 @@ export default function TermsOfServicePage() {
             <div>
               <h2 className="mb-2 font-display text-xl font-bold text-on-surface">In Summary</h2>
               <p className="text-on-surface-variant">
-                By using Vessel Studio, you agree to these Terms of Service. You're responsible for your account
+                By using Vessel Studio, you agree to these Terms of Service. You are responsible for your account
                 security and the content you create. We provide the Service as-is and limit our liability. Both
                 parties retain ownership of their respective intellectual property. For detailed information, see
                 the full terms below.
@@ -240,7 +240,7 @@ export default function TermsOfServicePage() {
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-6 font-display text-3xl font-bold text-primary">Questions About Our Terms?</h2>
           <p className="mb-8 text-on-surface-variant">
-            If you have any questions or concerns about our Terms of Service, please don't hesitate to contact us.
+            If you have any questions or concerns about our Terms of Service, please do not hesitate to contact us.
           </p>
           <div className="glass-card mb-8 rounded-xl p-8">
             <p className="text-on-surface-variant">📧 legal@jointhevessel.com</p>

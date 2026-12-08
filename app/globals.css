@@ -2,10 +2,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --color-background: var(--v-background);
   --color-on-background: var(--v-on-background);
@@ -28,7 +28,8 @@
   --color-secondary: var(--v-secondary);
   --color-secondary-container: var(--v-secondary-container);
   --color-accent-cyan: var(--v-accent-cyan);
-  --color-accent-violet: var(--v-accent-violet);
+  --color-horizon: var(--v-horizon);
+  --color-accent-violet: var(--v-horizon);
   --color-glass: var(--v-glass);
   --color-glass-hover: var(--v-glass-hover);
   --color-glass-border: var(--v-glass-border);
@@ -43,67 +44,36 @@
   --max-width-container-max: 1280px;
 }
 
-/* Light theme (default before .dark class; system preference via next-themes) */
+/* Ice is the default. Ocean and ice bands override these on each section. */
 :root {
-  --v-background: #f4f7f8;
-  --v-on-background: #101415;
+  --v-background: #f4f8fa;
+  --v-on-background: #071725;
   --v-surface: #ffffff;
-  --v-surface-low: #eef2f3;
-  --v-surface-container: #e8ecee;
-  --v-surface-high: #dde3e5;
-  --v-surface-highest: #d0d7d9;
+  --v-surface-low: #e7eef2;
+  --v-surface-container: #dce6ec;
+  --v-surface-high: #d0dce3;
+  --v-surface-highest: #c3d2db;
   --v-surface-lowest: #ffffff;
-  --v-on-surface: #101415;
-  --v-on-surface-variant: #4a5a5c;
-  --v-outline: #6b7c7e;
-  --v-outline-variant: #c5d0d2;
-  --v-primary: #006970;
-  --v-on-primary: #ffffff;
-  --v-primary-container: #00c4d0;
-  --v-button: #006970;
-  --v-on-button: #ffffff;
-  --v-surface-tint: #008a92;
-  --v-secondary: #6700b5;
-  --v-secondary-container: #dcb8ff;
-  --v-accent-cyan: #008a92;
-  --v-accent-violet: #7701d0;
-  --v-glass: rgba(255, 255, 255, 0.72);
-  --v-glass-hover: rgba(255, 255, 255, 0.9);
-  --v-glass-border: rgba(16, 20, 21, 0.08);
-  --v-glass-border-hover: rgba(16, 20, 21, 0.16);
-  --v-mesh-cyan: rgba(0, 138, 146, 0.12);
-  --v-mesh-violet: rgba(119, 1, 208, 0.08);
-}
-
-.dark {
-  --v-background: #101415;
-  --v-on-background: #e0e3e5;
-  --v-surface: #101415;
-  --v-surface-low: #191c1e;
-  --v-surface-container: #1d2022;
-  --v-surface-high: #272a2c;
-  --v-surface-highest: #323537;
-  --v-surface-lowest: #0b0f10;
-  --v-on-surface: #e0e3e5;
-  --v-on-surface-variant: #b9cacb;
-  --v-outline: #849495;
-  --v-outline-variant: #3b494b;
-  --v-primary: #dbfcff;
-  --v-on-primary: #00363a;
-  --v-primary-container: #00f0ff;
-  --v-button: #00c4d0;
-  --v-on-button: #00363a;
-  --v-surface-tint: #00dbe9;
-  --v-secondary: #dcb8ff;
-  --v-secondary-container: #7701d0;
-  --v-accent-cyan: #00dbe9;
-  --v-accent-violet: #dcb8ff;
-  --v-glass: rgba(255, 255, 255, 0.03);
-  --v-glass-hover: rgba(255, 255, 255, 0.06);
-  --v-glass-border: rgba(255, 255, 255, 0.1);
-  --v-glass-border-hover: rgba(255, 255, 255, 0.2);
-  --v-mesh-cyan: rgba(0, 219, 233, 0.1);
-  --v-mesh-violet: rgba(119, 1, 208, 0.1);
+  --v-on-surface: #071725;
+  --v-on-surface-variant: #4e6574;
+  --v-outline: #7e94a3;
+  --v-outline-variant: #c5d2da;
+  --v-primary: #071725;
+  --v-on-primary: #f4f8fa;
+  --v-primary-container: #39d6c1;
+  --v-button: #39d6c1;
+  --v-on-button: #071725;
+  --v-surface-tint: #39d6c1;
+  --v-secondary: #d7b77a;
+  --v-secondary-container: rgba(215, 183, 122, 0.16);
+  --v-accent-cyan: #39d6c1;
+  --v-horizon: #d7b77a;
+  --v-glass: rgba(255, 255, 255, 0.78);
+  --v-glass-hover: rgba(255, 255, 255, 0.94);
+  --v-glass-border: rgba(7, 23, 37, 0.08);
+  --v-glass-border-hover: rgba(7, 23, 37, 0.16);
+  --v-mesh-cyan: rgba(57, 214, 193, 0.12);
+  --v-mesh-gold: rgba(215, 183, 122, 0.05);
 }
 
 @layer base {
@@ -114,8 +84,9 @@
   body {
     background-color: var(--v-background);
     color: var(--v-on-background);
-    font-family: var(--font-sans);
-    overflow-x: hidden;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    /* clip keeps horizontal containment without breaking position:sticky (hidden does). */
+    overflow-x: clip;
   }
 
   h1,
@@ -123,16 +94,22 @@
   h3,
   h4,
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
   }
 }
 
 @layer utilities {
+  .ice-card {
+    background: #ffffff;
+    border: 1px solid rgba(7, 23, 37, 0.08);
+  }
+
   .mesh-gradient {
-    background-color: var(--v-background);
+    background-color: transparent;
     background-image:
-      radial-gradient(at 0% 0%, var(--v-mesh-cyan) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, var(--v-mesh-violet) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, var(--v-mesh-cyan) 0px, transparent 52%),
+      radial-gradient(at 100% 80%, var(--v-mesh-gold) 0px, transparent 46%);
   }
 
   .skip-link {
@@ -183,34 +160,18 @@
   }
 
   .btn-primary-bloom:hover {
-    box-shadow: 0 0 24px color-mix(in srgb, var(--v-accent-cyan) 45%, transparent);
-    filter: brightness(1.05);
+    box-shadow: 0 10px 28px -12px rgba(57, 214, 193, 0.7);
+    filter: brightness(1.04);
   }
 
-  .industry-glow-healthcare {
-    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.35);
-  }
-  .industry-glow-finance {
-    box-shadow: 0 0 30px -10px rgba(52, 211, 153, 0.35);
-  }
-  .industry-glow-hospitality {
-    box-shadow: 0 0 30px -10px rgba(251, 191, 36, 0.35);
-  }
-  .industry-glow-retail {
-    box-shadow: 0 0 30px -10px rgba(248, 113, 113, 0.35);
-  }
-  .industry-glow-education {
-    box-shadow: 0 0 30px -10px rgba(139, 92, 246, 0.35);
-  }
-  .industry-glow-manufacturing {
-    box-shadow: 0 0 30px -10px rgba(156, 163, 175, 0.35);
-  }
+  .industry-glow-healthcare,
+  .industry-glow-finance,
+  .industry-glow-hospitality,
+  .industry-glow-retail,
+  .industry-glow-education,
+  .industry-glow-manufacturing,
   .industry-glow-default {
-    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.25);
-  }
-
-  .dark .industry-glow-healthcare {
-    box-shadow: 0 0 30px -10px rgba(0, 219, 233, 0.3);
+    box-shadow: 0 18px 40px -28px rgba(7, 23, 37, 0.35);
   }
 
   .marching-ants {
@@ -279,4 +240,88 @@
   .btn-primary-bloom {
     transition: none;
   }
+}
+
+/* Section bands. Unlayered so they win over leftover background utilities. */
+:root,
+.band-ice,
+.band-sequence > section:nth-child(even),
+.band-sequence-ice > section:nth-child(odd) {
+  --v-background: #f4f8fa;
+  --v-on-background: #071725;
+  --v-surface: #ffffff;
+  --v-surface-low: #e7eef2;
+  --v-surface-container: #dce6ec;
+  --v-surface-high: #d0dce3;
+  --v-surface-highest: #c3d2db;
+  --v-surface-lowest: #ffffff;
+  --v-on-surface: #071725;
+  --v-on-surface-variant: #4e6574;
+  --v-outline: #7e94a3;
+  --v-outline-variant: #c5d2da;
+  --v-primary: #071725;
+  --v-on-primary: #f4f8fa;
+  --v-primary-container: #39d6c1;
+  --v-button: #39d6c1;
+  --v-on-button: #071725;
+  --v-surface-tint: #39d6c1;
+  --v-secondary: #d7b77a;
+  --v-secondary-container: rgba(215, 183, 122, 0.16);
+  --v-accent-cyan: #39d6c1;
+  --v-horizon: #d7b77a;
+  --v-glass: rgba(255, 255, 255, 0.78);
+  --v-glass-hover: rgba(255, 255, 255, 0.94);
+  --v-glass-border: rgba(7, 23, 37, 0.08);
+  --v-glass-border-hover: rgba(7, 23, 37, 0.16);
+  --v-mesh-cyan: rgba(57, 214, 193, 0.12);
+  --v-mesh-gold: rgba(215, 183, 122, 0.05);
+  color: var(--v-on-background);
+}
+
+.band-ocean,
+.site-chrome,
+.band-sequence > section:nth-child(odd),
+.band-sequence-ice > section:nth-child(even) {
+  --v-background: #071725;
+  --v-on-background: #f4f8fa;
+  --v-surface: #102c40;
+  --v-surface-low: #0c2434;
+  --v-surface-container: #143448;
+  --v-surface-high: #1a4056;
+  --v-surface-highest: #234e66;
+  --v-surface-lowest: #071725;
+  --v-on-surface: #f4f8fa;
+  --v-on-surface-variant: #a9bbc7;
+  --v-outline: #6d8796;
+  --v-outline-variant: #1e4558;
+  --v-primary: #f4f8fa;
+  --v-on-primary: #071725;
+  --v-primary-container: #39d6c1;
+  --v-button: #39d6c1;
+  --v-on-button: #071725;
+  --v-surface-tint: #39d6c1;
+  --v-secondary: #d7b77a;
+  --v-secondary-container: rgba(215, 183, 122, 0.16);
+  --v-accent-cyan: #39d6c1;
+  --v-horizon: #d7b77a;
+  --v-glass: rgba(16, 44, 64, 0.72);
+  --v-glass-hover: rgba(20, 58, 80, 0.9);
+  --v-glass-border: rgba(244, 248, 250, 0.1);
+  --v-glass-border-hover: rgba(57, 214, 193, 0.45);
+  --v-mesh-cyan: rgba(57, 214, 193, 0.16);
+  --v-mesh-gold: rgba(215, 183, 122, 0.1);
+  color: var(--v-on-background);
+}
+
+.band-ice,
+.band-ocean,
+.band-sequence > section:nth-child(odd),
+.band-sequence > section:nth-child(even),
+.band-sequence-ice > section:nth-child(odd),
+.band-sequence-ice > section:nth-child(even) {
+  background-color: var(--v-background);
+}
+
+.band-sequence > section:first-child {
+  padding-top: 8.5rem;
 }

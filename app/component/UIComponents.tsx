@@ -33,7 +33,7 @@ export const MockWindow: React.FC<MockWindowProps> = ({
 };
 
 export const SectionBadge: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = "" }) => (
-  <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${className}`}>
+  <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-mono text-[0.7rem] font-medium tracking-[0.14em] uppercase ${className}`}>
     {children}
   </span>
 );

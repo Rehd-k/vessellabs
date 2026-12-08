@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getIndustryConfigBySlug } from '@/app/component/constants';
+import { createEnquiry } from '@/lib/commerce/enquiries';
+import { isDatabaseConfigured } from '@/prisma/db';
 
 interface DemoRequestBody {
   fullName: string;
@@ -37,6 +39,23 @@ export async function POST(request: NextRequest) {
 
     const productConfig = getIndustryConfigBySlug(product);
     const productName = productConfig?.productName ?? product;
+
+    if (isDatabaseConfigured()) {
+      try {
+        await createEnquiry({
+          source: 'demo',
+          name: fullName,
+          email,
+          phone,
+          company,
+          productSlug: product,
+          message: [challenges, message].filter(Boolean).join('\n\n') || undefined,
+          meta: { companySize, timeline, productName },
+        });
+      } catch (persistError) {
+        console.error('Failed to persist demo enquiry:', persistError);
+      }
+    }
 
     const notificationEmail = process.env.DEMO_NOTIFICATION_EMAIL;
     const fromEmail = process.env.RESEND_FROM_EMAIL;

@@ -3,54 +3,18 @@
 import React from 'react';
 import Link from 'next/link';
 import { IndustryType } from '@/types';
-import { DEMO_CONFIGS } from './demoConstants';
-import { PRODUCT_LIST } from '../constants';
+import { FLEET } from '@/lib/commerce';
 import { ArrowRight } from 'lucide-react';
 
 interface DemoHubProps {
   onSelectIndustry: (industry: IndustryType) => void;
 }
 
-const IndustryCard = ({
-  industry,
-  onSelect,
-}: {
-  industry: IndustryType;
-  onSelect: (industry: IndustryType) => void;
-}) => {
-  const config = DEMO_CONFIGS[industry];
-  const Icon = config.icon;
+const AVAILABLE_FLEET = FLEET.filter((product) => product.available);
 
+export const DemoHub: React.FC<DemoHubProps> = () => {
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(industry)}
-      className="glass-card glass-card-interactive group relative overflow-hidden rounded-2xl p-8 text-left"
-    >
-      <div className="relative z-10">
-        <div
-          className={`mb-4 inline-flex rounded-lg p-3 transition-transform group-hover:scale-110 ${config.colors.secondary} ${config.colors.text}`}
-        >
-          <Icon className="h-8 w-8" />
-        </div>
-
-        <p className={`mb-1 text-lg font-bold ${config.colors.text}`}>{config.productName}</p>
-        <p className="mb-2 text-xs text-on-surface-variant">{config.name}</p>
-        <p className="mb-3 text-sm font-semibold text-on-surface">{config.tagline}</p>
-        <p className="mb-6 line-clamp-2 text-sm text-on-surface-variant">{config.description}</p>
-
-        <div className="flex items-center gap-2 font-semibold text-surface-tint transition-all group-hover:gap-3">
-          <span>View Demo</span>
-          <ArrowRight className="h-4 w-4" />
-        </div>
-      </div>
-    </button>
-  );
-};
-
-export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
-  return (
-    <div className="w-full">
+    <div className="band-sequence w-full">
       <section className="relative overflow-hidden px-5 py-16 md:px-12 md:py-24 xl:px-20">
         <div className="pointer-events-none absolute inset-0 mesh-gradient opacity-80" />
         <div className="relative mx-auto max-w-container-max text-center">
@@ -75,8 +39,23 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PRODUCT_LIST.map((product) => (
-              <IndustryCard key={product.id} industry={product.id} onSelect={onSelectIndustry} />
+            {AVAILABLE_FLEET.map((product) => (
+              <Link
+                key={product.id}
+                href={`/products/${product.slug}`}
+                className="ice-card glass-card-interactive group rounded-2xl p-8 text-left"
+              >
+                <p className="mb-1 text-lg font-bold text-on-surface">{product.name}</p>
+                <p className="mb-3 text-xs text-on-surface-variant">{product.industryLabel}</p>
+                <p className="mb-3 text-sm font-semibold text-on-surface">{product.tagline}</p>
+                <p className="mb-6 line-clamp-2 text-sm text-on-surface-variant">
+                  {product.description}
+                </p>
+                <div className="flex items-center gap-2 font-semibold text-surface-tint transition-all group-hover:gap-3">
+                  <span>Explore product</span>
+                  <ArrowRight className="h-4 w-4" />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -86,13 +65,13 @@ export const DemoHub: React.FC<DemoHubProps> = ({ onSelectIndustry }) => {
         <div className="mx-auto grid max-w-container-max grid-cols-1 gap-10 md:grid-cols-3">
           {[
             {
-              value: '10',
+              value: String(AVAILABLE_FLEET.length),
               title: 'Industry products',
               body: 'ICT tools across healthcare, hospitality, retail, and more',
             },
             {
               value: '1',
-              title: 'Lagos-based team',
+              title: 'Uyo-based team',
               body: 'A local team that understands your operations and responds quickly',
             },
             {

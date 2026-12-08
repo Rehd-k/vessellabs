@@ -20,7 +20,7 @@ const FeatureCard = ({ title, desc }: FeatureCardProps) => {
 
 export const InfrastructureSection = () => {
   return (
-    <section className="border-t border-glass-border py-16 md:py-24">
+    <section className="band-ocean py-20 md:py-28">
       <div className="mx-auto grid max-w-container-max grid-cols-1 items-center gap-12 px-5 md:grid-cols-12 md:px-12 xl:px-20">
         <div className="relative h-[400px] md:col-span-6">
           <div className="glass-card absolute inset-0 overflow-hidden rounded-2xl">
@@ -39,7 +39,7 @@ export const InfrastructureSection = () => {
           </div>
         </div>
         <div className="md:col-span-6">
-          <div className="mb-6 inline-block rounded-full border border-glass-border bg-surface-low px-3 py-1 text-xs font-semibold text-on-surface-variant">
+          <div className="mb-6 inline-block rounded-full border border-glass-border bg-surface-low px-3 py-1 font-mono text-[0.7rem] font-medium tracking-[0.14em] text-on-surface-variant uppercase">
             How we build
           </div>
           <h2 className="mb-6 font-display text-3xl font-bold text-primary md:text-4xl">
@@ -57,7 +57,7 @@ export const InfrastructureSection = () => {
             />
             <FeatureCard
               title="Local Crew"
-              desc="Lagos-based support crew that understands your currents and responds fast."
+              desc="Uyo-based support crew that understands your currents and responds fast."
             />
           </div>
         </div>

@@ -2,7 +2,7 @@ import { WorkflowAutomationDiagram } from "../Diagrams";
 
 export const AutomationSection = () => {
   return (
-    <section id="automation" className="relative overflow-hidden py-16 md:py-24">
+    <section id="automation" className="band-ocean relative overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute inset-0 opacity-40 mesh-gradient" />
 
       <div className="relative z-10 mx-auto max-w-container-max px-5 md:px-12 xl:px-20">

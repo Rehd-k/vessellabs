@@ -4,7 +4,7 @@ import React from 'react';
 import { Zap, Users, Globe, Lightbulb, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { SecondaryPageShell } from '../component/SecondaryPageShell';
-import { PRODUCT_LIST } from '../component/constants';
+import { FLEET } from '@/lib/commerce';
 
 const CREW = [
   {
@@ -37,7 +37,7 @@ export default function AboutPage() {
             purpose-built tools.
           </p>
           <p className="flex items-center justify-center gap-2 text-on-surface-variant">
-            <MapPin className="h-4 w-4" /> Lekki, Lagos, Nigeria
+            <MapPin className="h-4 w-4" /> Uyo, Akwa Ibom State, Nigeria
           </p>
         </div>
       </section>
@@ -57,11 +57,11 @@ export default function AboutPage() {
             },
             {
               icon: Globe,
-              title: 'Lagos Docked',
-              body: 'Engineered in Lagos with a deep understanding of local business currents.',
+              title: 'Uyo Docked',
+              body: 'Engineered in Uyo with a deep understanding of local business currents.',
             },
           ].map((item) => (
-            <div key={item.title} className="glass-card rounded-xl p-8">
+            <div key={item.title} className="ice-card rounded-xl p-8">
               <item.icon className="mb-4 h-8 w-8 text-surface-tint" />
               <h3 className="mb-3 font-display text-2xl font-bold text-on-surface">{item.title}</h3>
               <p className="text-on-surface-variant">{item.body}</p>
@@ -75,33 +75,29 @@ export default function AboutPage() {
           <div className="mb-12 text-center">
             <h2 className="mb-4 font-display text-3xl font-bold text-primary md:text-4xl">Meet the Crew</h2>
             <p className="mx-auto max-w-2xl text-on-surface-variant">
-              The hands on the helm — more deckhands still below.
+              The hands on the helm, supported by specialists across every voyage.
             </p>
           </div>
 
           <div className="mb-12 grid grid-cols-1 gap-5 md:grid-cols-2">
             {CREW.map((member) => (
-              <div key={member.name} className="glass-card flex flex-col items-center rounded-2xl p-8 text-center">
-                <div className="relative mb-6">
+              <div key={member.name} className="ice-card flex flex-col items-center rounded-2xl p-8 text-center">
+                <div className="mb-6">
                   <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-glass-border bg-surface-high text-3xl font-bold text-surface-tint">
                     {member.initials}
                   </div>
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-glass-border bg-surface-lowest px-2 py-0.5 text-xs text-on-surface-variant">
-                    Photo coming soon
-                  </span>
                 </div>
                 <p className="mb-1 text-xs font-semibold text-surface-tint">{member.rank}</p>
                 <h3 className="mb-2 font-display text-2xl font-bold text-on-surface">{member.name}</h3>
-                <p className="mb-6 text-sm text-on-surface-variant">{member.tagline}</p>
-                <p className="text-xs italic text-on-surface-variant">Social links coming soon</p>
+                <p className="text-sm text-on-surface-variant">{member.tagline}</p>
               </div>
             ))}
           </div>
 
-          <div className="glass-card rounded-2xl border-dashed p-8 text-center">
+          <div className="ice-card rounded-2xl border-dashed p-8 text-center">
             <h3 className="mb-3 font-display text-xl font-bold text-on-surface">And the rest of the crew…</h3>
             <p className="mx-auto mb-6 max-w-lg text-sm text-on-surface-variant">
-              Navigators, quartermasters, and lookouts keep the voyage moving. Faces, photos, and socials — coming soon.
+              Navigators, quartermasters, and lookouts bring focused expertise to each engagement.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {DECK_RANKS.map((rank) => (
@@ -124,14 +120,14 @@ export default function AboutPage() {
             Part of our ICT voyage — each tool in the fleet is its own dedicated ship, built for a specific industry.
           </p>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-            {PRODUCT_LIST.map((p) => (
+            {FLEET.map((p) => (
               <Link
                 key={p.slug}
-                href={`/?product=${p.slug}`}
-                className="glass-card glass-card-interactive rounded-xl p-4 text-center"
+                href={`/products/${p.slug}`}
+                className="ice-card glass-card-interactive rounded-xl p-4 text-center"
               >
-                <p className="text-sm font-bold text-on-surface">{p.productName}</p>
-                <p className="mt-1 text-xs text-on-surface-variant">{p.name}</p>
+                <p className="text-sm font-bold text-on-surface">{p.name}</p>
+                <p className="mt-1 text-xs text-on-surface-variant">{p.industryLabel}</p>
               </Link>
             ))}
           </div>
@@ -143,11 +139,11 @@ export default function AboutPage() {
           <h2 className="mb-12 text-center font-display text-3xl font-bold text-primary md:text-4xl">By The Numbers</h2>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
-              { icon: Zap, value: '10', label: 'Ships in the Fleet' },
+              { icon: Zap, value: String(FLEET.length), label: 'Ships in the Fleet' },
               { icon: Users, value: 'Healthcare', label: 'Trusted by Ibom Multi Specialty Hospital' },
-              { icon: Globe, value: 'Lagos', label: 'Harbor — Nigeria' },
+              { icon: Globe, value: 'Uyo', label: 'Harbor — Nigeria' },
             ].map((stat) => (
-              <div key={stat.label} className="glass-card rounded-xl p-6 text-center">
+              <div key={stat.label} className="ice-card rounded-xl p-6 text-center">
                 <stat.icon className="mx-auto mb-3 h-8 w-8 text-surface-tint" />
                 <p className="mb-1 font-display text-3xl font-bold text-on-surface">{stat.value}</p>
                 <p className="text-sm text-on-surface-variant">{stat.label}</p>
@@ -188,7 +184,7 @@ export default function AboutPage() {
                 className="group relative border-l-2 border-surface-tint/30 pb-8 pl-8 transition-colors hover:border-surface-tint"
               >
                 <div className="absolute -left-2.5 top-0 h-5 w-5 rounded-full border-4 border-background bg-surface-tint" />
-                <div className="glass-card rounded-xl p-6">
+                <div className="ice-card rounded-xl p-6">
                   <p className="mb-2 font-semibold text-surface-tint">{milestone.year}</p>
                   <h3 className="mb-2 font-display text-xl font-bold text-on-surface">{milestone.title}</h3>
                   <p className="text-on-surface-variant">{milestone.desc}</p>
@@ -200,18 +196,18 @@ export default function AboutPage() {
       </section>
 
       <section className="px-5 py-16 md:px-12 xl:px-20">
-        <div className="glass-card mx-auto max-w-3xl rounded-3xl px-6 py-12 text-center">
+        <div className="ice-card mx-auto max-w-3xl rounded-3xl px-6 py-12 text-center">
           <h2 className="mb-6 font-display text-3xl font-bold text-primary md:text-4xl">Ready to set sail with us?</h2>
           <p className="mb-8 text-lg text-on-surface-variant">See the Vessel built for your industry&apos;s waters.</p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link href="/careers" className="btn-primary-bloom rounded-full px-8 py-3 font-semibold">
-              View careers
+            <Link href="/configure" className="btn-primary-bloom rounded-full px-8 py-3 font-semibold">
+              Configure your Vessel
             </Link>
             <Link
-              href="/request-demo"
+              href="/careers"
               className="rounded-full border border-glass-border-hover bg-glass px-8 py-3 font-semibold text-on-surface transition-all hover:bg-glass-hover"
             >
-              Request a demo
+              View careers
             </Link>
           </div>
         </div>

@@ -40,12 +40,13 @@ interface FormData {
 function ContactContent() {
   const searchParams = useSearchParams();
   const subjectFromQuery = searchParams.get('subject') ?? '';
+  const messageFromQuery = searchParams.get('message') ?? '';
 
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     subject: subjectFromQuery,
-    message: '',
+    message: messageFromQuery,
   });
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -53,10 +54,13 @@ function ContactContent() {
   const [errors, setErrors] = useState<Partial<FormData>>({});
 
   useEffect(() => {
-    if (subjectFromQuery) {
-      setFormData((prev) => ({ ...prev, subject: subjectFromQuery }));
-    }
-  }, [subjectFromQuery]);
+    if (!subjectFromQuery && !messageFromQuery) return;
+    setFormData((prev) => ({
+      ...prev,
+      subject: subjectFromQuery || prev.subject,
+      message: messageFromQuery || prev.message,
+    }));
+  }, [subjectFromQuery, messageFromQuery]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -126,11 +130,11 @@ function ContactContent() {
           <ContactCard
             icon={Mail}
             title="Email"
-            content="hello@jointhevessel.com"
-            href="mailto:hello@jointhevessel.com"
+            content="contact@jointhevessel.com"
+            href="mailto:contact@jointhevessel.com"
           />
           <ContactCard icon={Phone} title="Phone" content="+234 812 0766 716" href="tel:+2348120766716" />
-          <ContactCard icon={MapPin} title="Address" content="Lekki, Lagos, Nigeria" />
+          <ContactCard icon={MapPin} title="Address" content="Uyo, Akwa Ibom State, Nigeria" />
         </div>
       </section>
 

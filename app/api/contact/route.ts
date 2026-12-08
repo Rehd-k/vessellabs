@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { createEnquiry } from '@/lib/commerce/enquiries';
+import { isDatabaseConfigured } from '@/prisma/db';
 
 interface ContactRequestBody {
   name: string;
@@ -34,6 +36,25 @@ export async function POST(request: NextRequest) {
         { error: 'Email service is not configured. Please try again later.' },
         { status: 503 }
       );
+    }
+
+    if (isDatabaseConfigured()) {
+      try {
+        const source =
+          subject.toLowerCase().includes('consultation') ||
+          subject.toLowerCase().includes('enterprise')
+            ? 'consultation'
+            : 'contact';
+        await createEnquiry({
+          source,
+          name,
+          email,
+          subject,
+          message,
+        });
+      } catch (persistError) {
+        console.error('Failed to persist contact enquiry:', persistError);
+      }
     }
 
     const timestamp = new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' });

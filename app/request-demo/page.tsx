@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { IndustryType } from '@/types';
 import { DEMO_CONFIGS } from '@/app/component/demo/demoConstants';
@@ -19,40 +19,34 @@ function RequestDemoContent() {
     ? (getIndustryBySlug(productSlug) ?? 'HUB')
     : 'HUB';
 
-  const [view, setView] = useState<DemoViewState>(initialView);
+  const [manualView, setManualView] = useState<DemoViewState | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
-
-  useEffect(() => {
-    if (productSlug) {
-      const industry = getIndustryBySlug(productSlug);
-      if (industry) {
-        setView(industry);
-      }
-    }
-  }, [productSlug]);
+  const view: DemoViewState = manualView ?? initialView;
 
   const handleSelectIndustry = (industry: IndustryType) => {
     setIsTransitioning(true);
-    setTimeout(() => {
-      setView(industry);
+    window.setTimeout(() => {
+      setManualView(industry);
       setIsTransitioning(false);
     }, 300);
   };
 
   const handleBackToHub = () => {
     setIsTransitioning(true);
-    setTimeout(() => {
-      setView('HUB');
+    window.setTimeout(() => {
+      setManualView('HUB');
       setIsTransitioning(false);
     }, 300);
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden mesh-gradient">
-      <Navbar currentView={view as DemoViewState} onBack={handleBackToHub} />
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-background">
+      <Navbar />
 
-      <main id="main-content" className="grow pt-20">
-        <section className={`transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
+      <main id="main-content" className="grow">
+        <section
+          className={`transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+        >
           {view === 'HUB' ? (
             <DemoHub onSelectIndustry={handleSelectIndustry} />
           ) : (
@@ -71,7 +65,13 @@ function RequestDemoContent() {
 
 export default function RequestDemoPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-on-surface-variant">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center text-on-surface-variant">
+          Loading...
+        </div>
+      }
+    >
       <RequestDemoContent />
     </Suspense>
   );

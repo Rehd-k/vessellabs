@@ -1,0 +1,413 @@
+// use prisma-8
+// Vessel commercial catalogue + immutable quotations (NGN default).
+
+enum CurrencyCode {
+  @@type("pg/text@1")
+  NGN = "NGN"
+  USD = "USD"
+}
+
+enum PricingStatus {
+  @@type("pg/text@1")
+  documented = "documented"
+  proposed = "proposed"
+  enterprise = "enterprise"
+}
+
+enum QuotationStatus {
+  @@type("pg/text@1")
+  draft = "draft"
+  proposed = "proposed"
+  signed = "signed"
+  void = "void"
+}
+
+enum QuoteCadence {
+  @@type("pg/text@1")
+  one_time = "one_time"
+  monthly = "monthly"
+  usage = "usage"
+}
+
+enum AmountKind {
+  @@type("pg/text@1")
+  money = "money"
+  custom = "custom"
+  included = "included"
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  draft = "draft"
+  awaiting_signature = "awaiting_signature"
+  awaiting_payment = "awaiting_payment"
+  paid = "paid"
+  consultation = "consultation"
+  cancelled = "cancelled"
+}
+
+enum LicenceContractStatus {
+  @@type("pg/text@1")
+  draft = "draft"
+  sent = "sent"
+  signed = "signed"
+  void = "void"
+}
+
+enum SignatureMethod {
+  @@type("pg/text@1")
+  clickwrap = "clickwrap"
+  external = "external"
+}
+
+enum PaymentProvider {
+  @@type("pg/text@1")
+  paystack = "paystack"
+}
+
+enum EnquirySource {
+  @@type("pg/text@1")
+  contact = "contact"
+  demo = "demo"
+  consultation = "consultation"
+}
+
+enum EnquiryStatus {
+  @@type("pg/text@1")
+  new = "new"
+  reviewing = "reviewing"
+  closed = "closed"
+}
+
+enum DeploymentStatus {
+  @@type("pg/text@1")
+  queued = "queued"
+  account_created = "account_created"
+  implementation = "implementation"
+  training = "training"
+  live = "live"
+}
+
+model FleetProduct {
+  id            String   @id
+  name          String
+  slug          String   @unique
+  family        String
+  category      String
+  industryLabel String
+  tagline       String
+  description   String
+  appDomain     String?
+  available     Boolean  @default(true)
+  filterTags    Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @onUpdate(now())
+
+  pricing ProductPricing?
+
+  @@map("fleet_products")
+}
+
+/// Live editable catalogue. Bumping `version` never rewrites signed quotations.
+model ProductPricing {
+  id                           String        @id @onCreate(cuid(2))
+  productId                    String        @unique
+  status                       PricingStatus
+  disclaimer                   String?
+  /// Catalogue currency default — always NGN for Nigeria-first launch.
+  currency                     CurrencyCode  @default(NGN)
+  fromMonthlyAmount            Int
+  fromMonthlyCurrency          CurrencyCode  @default(NGN)
+  fromImplementationAmount     Int?
+  fromImplementationCurrency   CurrencyCode? @default(NGN)
+  fromImplementationCustom     Boolean       @default(false)
+  branchMultipliers            Json?
+  subsequentMultiplier         Float?
+  /// Incremented on every catalogue edit. Quotations freeze this value.
+  version                      Int           @default(1)
+  createdAt                    DateTime      @default(now())
+  updatedAt                    DateTime      @default(now()) @onUpdate(now())
+
+  product    FleetProduct             @relation(fields: [productId], references: [id])
+  tiers      PricingTier[]
+  modules    PricingModule[]
+  support    PricingSupportPlan[]
+  facilities PricingFacilityOption[]
+  quotations Quotation[]
+
+  @@map("product_pricing")
+}
+
+model PricingTier {
+  id                     String       @id @onCreate(cuid(2))
+  pricingId              String
+  tierKey                String
+  name                   String
+  monthlyAmount          Int?
+  monthlyCurrency        CurrencyCode @default(NGN)
+  monthlyCustom          Boolean      @default(false)
+  implementationAmount   Int?
+  implementationCurrency CurrencyCode? @default(NGN)
+  implementationCustom   Boolean?
+  features               Json
+  enterpriseOnly         Boolean      @default(false)
+  sortOrder              Int          @default(0)
+
+  pricing ProductPricing @relation(fields: [pricingId], references: [id])
+
+  @@unique([pricingId, tierKey])
+  @@map("pricing_tiers")
+}
+
+model PricingModule {
+  id              String       @id @onCreate(cuid(2))
+  pricingId       String
+  moduleKey       String
+  name            String
+  monthlyAmount   Int?
+  monthlyCurrency CurrencyCode @default(NGN)
+  monthlyCustom   Boolean      @default(false)
+  unitLabel       String?
+  sortOrder       Int          @default(0)
+
+  pricing ProductPricing @relation(fields: [pricingId], references: [id])
+
+  @@unique([pricingId, moduleKey])
+  @@map("pricing_modules")
+}
+
+model PricingSupportPlan {
+  id              String       @id @onCreate(cuid(2))
+  pricingId       String
+  supportKey      String
+  name            String
+  monthlyAmount   Int?
+  monthlyCurrency CurrencyCode @default(NGN)
+  monthlyIncluded Boolean      @default(false)
+  sortOrder       Int          @default(0)
+
+  pricing ProductPricing @relation(fields: [pricingId], references: [id])
+
+  @@unique([pricingId, supportKey])
+  @@map("pricing_support_plans")
+}
+
+model PricingFacilityOption {
+  id                     String       @id @onCreate(cuid(2))
+  pricingId              String
+  facilityKey            String
+  label                  String
+  description            String?
+  implementationAmount   Int?
+  implementationCurrency CurrencyCode @default(NGN)
+  implementationCustom   Boolean      @default(false)
+  suggestedTierKey       String?
+  sortOrder              Int          @default(0)
+
+  pricing ProductPricing @relation(fields: [pricingId], references: [id])
+
+  @@unique([pricingId, facilityKey])
+  @@map("pricing_facility_options")
+}
+
+/// Immutable commercial snapshot. Catalogue edits never mutate existing rows.
+model Quotation {
+  id                         String          @id @onCreate(cuid(2))
+  publicId                   String          @unique
+  /// Document revision for amendments; signed rows are never rewritten in place.
+  documentVersion            Int             @default(1)
+  status                     QuotationStatus @default(draft)
+  productId                  String
+  currency                   CurrencyCode    @default(NGN)
+  orgName                    String?
+  contactEmail               String?
+  inputJson                  Json
+  requiresConsultation       Boolean         @default(false)
+  implementationTotalAmount  Int?
+  implementationTotalCustom  Boolean         @default(false)
+  monthlyTotalAmount         Int?
+  monthlyTotalCustom         Boolean         @default(false)
+  /// ProductPricing.version at the moment this quote was frozen.
+  catalogueVersion           Int
+  pricingId                  String?
+  disclaimer                 String?
+  pricingSnapshot            Json
+  createdAt                  DateTime        @default(now())
+  updatedAt                  DateTime        @default(now()) @onUpdate(now())
+  signedAt                   DateTime?
+
+  pricing ProductPricing? @relation(fields: [pricingId], references: [id])
+  lines   QuotationLine[]
+  orders  CommerceOrder[]
+
+  @@map("quotations")
+}
+
+model QuotationLine {
+  id          String       @id @onCreate(cuid(2))
+  quotationId String
+  lineKey     String
+  label       String
+  amountKind  AmountKind
+  amount      Int?
+  currency    CurrencyCode @default(NGN)
+  cadence     QuoteCadence
+  sortOrder   Int          @default(0)
+
+  quotation Quotation @relation(fields: [quotationId], references: [id])
+
+  @@unique([quotationId, lineKey])
+  @@map("quotation_lines")
+}
+
+/// Checkout order — links a frozen quote to org details, contract, and payment.
+model CommerceOrder {
+  id                        String       @id @onCreate(cuid(2))
+  publicId                  String       @unique
+  status                    OrderStatus  @default(draft)
+  productId                 String
+  quotationId               String?
+  currency                  CurrencyCode @default(NGN)
+  requiresConsultation      Boolean      @default(false)
+  quoteInputJson            Json
+  quoteSnapshotJson         Json
+  orgName                   String?
+  contactName               String?
+  contactEmail              String?
+  contactPhone              String?
+  orgAddress                String?
+  implementationAmount      Int?
+  implementationCustom      Boolean      @default(false)
+  monthlyAmount             Int?
+  monthlyCustom             Boolean      @default(false)
+  paystackReference         String?      @unique
+  paystackAccessCode        String?
+  paidAt                    DateTime?
+  paidAmount                Int?
+  createdAt                 DateTime     @default(now())
+  updatedAt                 DateTime     @default(now()) @onUpdate(now())
+
+  quotation     Quotation?      @relation(fields: [quotationId], references: [id])
+  contract      LicenceContract?
+  paymentEvents PaymentEvent[]
+  organisation  OrganisationAccount?
+  deployment    DeploymentJob?
+
+  @@map("commerce_orders")
+}
+
+model LicenceContract {
+  id              String                @id @onCreate(cuid(2))
+  orderId         String                @unique
+  version         Int                   @default(1)
+  status          LicenceContractStatus @default(draft)
+  title           String
+  bodyMarkdown    String
+  contentHash     String
+  signerName      String?
+  signerEmail     String?
+  signedAt        DateTime?
+  signatureMethod SignatureMethod?
+  signatureMeta   Json?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @default(now()) @onUpdate(now())
+
+  order CommerceOrder @relation(fields: [orderId], references: [id])
+
+  @@map("licence_contracts")
+}
+
+/// Idempotent payment webhook ledger — never mark paid from browser redirect alone.
+model PaymentEvent {
+  id          String          @id @onCreate(cuid(2))
+  provider    PaymentProvider
+  eventKey    String          @unique
+  eventType   String
+  reference   String
+  orderId     String?
+  success     Boolean         @default(false)
+  amount      Int?
+  currency    CurrencyCode?   @default(NGN)
+  payloadJson Json
+  processedAt DateTime        @default(now())
+  createdAt   DateTime        @default(now())
+
+  order CommerceOrder? @relation(fields: [orderId], references: [id])
+
+  @@map("payment_events")
+}
+
+/// Lead captured from contact, demo, or consultation forms.
+model Enquiry {
+  id          String        @id @onCreate(cuid(2))
+  source      EnquirySource
+  status      EnquiryStatus @default(new)
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  subject     String?
+  productId   String?
+  productSlug String?
+  message     String?
+  metaJson    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @default(now()) @onUpdate(now())
+
+  @@map("enquiries")
+}
+
+/// Configurator draft synced from the browser when meaningful progress exists.
+model AbandonedConfiguration {
+  id               String    @id @onCreate(cuid(2))
+  clientKey        String    @unique
+  productId        String
+  orgName          String?
+  contactEmail     String?
+  draftJson        Json
+  step             Int       @default(0)
+  lastSeenAt       DateTime  @default(now())
+  convertedOrderId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now()) @onUpdate(now())
+
+  @@map("abandoned_configurations")
+}
+
+/// Auto-created customer account after verified payment (Phase 6).
+model OrganisationAccount {
+  id            String    @id @onCreate(cuid(2))
+  orderId       String    @unique
+  orgName       String
+  adminEmail    String
+  adminName     String
+  welcomeSentAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @onUpdate(now())
+
+  order      CommerceOrder  @relation(fields: [orderId], references: [id])
+  deployment DeploymentJob?
+
+  @@map("organisation_accounts")
+}
+
+/// Human implementation tracker created after verified payment.
+model DeploymentJob {
+  id              String           @id @onCreate(cuid(2))
+  orderId         String           @unique
+  organisationId  String?          @unique
+  productId       String
+  status          DeploymentStatus @default(queued)
+  orgName         String
+  contactEmail    String
+  contactName     String?
+  notes           String?
+  statusUpdatedAt DateTime         @default(now())
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @default(now()) @onUpdate(now())
+
+  order        CommerceOrder        @relation(fields: [orderId], references: [id])
+  organisation OrganisationAccount? @relation(fields: [organisationId], references: [id])
+
+  @@map("deployment_jobs")
+}
