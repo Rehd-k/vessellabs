@@ -1,7 +1,7 @@
 'use client';
 
 import { useGLTF } from '@react-three/drei';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { Suspense, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { YachtErrorBoundary } from './YachtErrorBoundary';
 import { YachtPlaceholder } from './YachtPlaceholder';
@@ -16,9 +16,13 @@ type YachtModelProps = {
   onSceneReady?: (scene: THREE.Group, animations: THREE.AnimationClip[]) => void;
 };
 
+/** Approximate longest axis of YachtPlaceholder geometry (for load-time sizing). */
+const PLACEHOLDER_LENGTH = 4.2;
+
 /**
- * Loads the configured vessel GLB. Falls back to YachtPlaceholder on error
- * or when yachtConfig.usePlaceholder is true.
+ * Loads the configured vessel GLB. Shows the procedural ship while the GLB
+ * loads, then swaps in. Falls back to YachtPlaceholder on error or when
+ * yachtConfig.usePlaceholder is true.
  */
 export function YachtModel({
   detail = 'high',
@@ -34,12 +38,40 @@ export function YachtModel({
 
   return (
     <YachtErrorBoundary detail={detail} mode={mode} sailTargetsRef={sailTargetsRef}>
-      <YachtGltfModel
-        detail={detail}
-        sailTargetsRef={sailTargetsRef}
-        onSceneReady={onSceneReady}
-      />
+      <Suspense
+        fallback={
+          <YachtLoadingPlaceholder
+            detail={detail}
+            mode={mode}
+            sailTargetsRef={sailTargetsRef}
+          />
+        }
+      >
+        <YachtGltfModel
+          detail={detail}
+          sailTargetsRef={sailTargetsRef}
+          onSceneReady={onSceneReady}
+        />
+      </Suspense>
     </YachtErrorBoundary>
+  );
+}
+
+/** Procedural ship sized like the fitted GLB so the swap does not jump scale. */
+function YachtLoadingPlaceholder({
+  detail = 'high',
+  mode = 'dark',
+  sailTargetsRef,
+}: YachtModelProps) {
+  const detailScale = detail === 'high' ? yachtConfig.scale : yachtConfig.scale * 0.92;
+  const fitScale = yachtConfig.fit.enabled
+    ? yachtConfig.fit.targetLength / PLACEHOLDER_LENGTH
+    : 1;
+
+  return (
+    <group scale={fitScale * detailScale}>
+      <YachtPlaceholder detail={detail} mode={mode} sailTargetsRef={sailTargetsRef} />
+    </group>
   );
 }
 
