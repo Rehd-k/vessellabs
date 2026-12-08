@@ -12,11 +12,14 @@ export const Footer = () => {
     <footer className="band-ocean border-t border-glass-border py-16 text-sm text-on-surface-variant md:py-20">
       <div className="mx-auto grid max-w-container-max grid-cols-1 gap-10 px-5 md:grid-cols-2 lg:grid-cols-4 md:px-12 xl:px-20">
         <div>
-          <div className="mb-4 flex items-center gap-2 text-on-surface">
-            <BrandLogo size={24} className="h-6 w-6" alt="Vessel" />
-            <span className="font-display text-lg font-bold leading-tight text-primary">
-              Vessel
-            </span>
+          <div className="mb-4 text-on-surface">
+            <BrandLogo
+              variant="wordmark"
+              tone="light"
+              size={28}
+              className="h-7"
+              alt="Vessel"
+            />
           </div>
           <p className="italic text-on-surface-variant">Technology that takes you further.</p>
         </div>

@@ -118,7 +118,13 @@ const HubSpokeVisualizer = ({ onSelect }: { onSelect: (id: IndustryType) => void
         <IndustryCard industry={ml} onSelect={onSelect} compact />
         <div className="flex items-center justify-center">
             <div className="glass-card relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-surface-tint/30 shadow-[0_18px_40px_-24px_rgba(7,23,37,0.45)]">
-            <BrandLogo size={40} className="h-10 w-10" alt="Vessel hub" />
+            <BrandLogo
+              variant="mark"
+              tone="dark"
+              size={40}
+              className="h-10 w-10"
+              alt="Vessel hub"
+            />
             <div className="hub-ping absolute inset-0 rounded-full border border-surface-tint/20" />
           </div>
         </div>

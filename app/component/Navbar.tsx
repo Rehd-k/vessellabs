@@ -28,11 +28,14 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="site-chrome fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#071725]/92 py-3 backdrop-blur-xl">
       <div className="mx-auto flex max-w-container-max items-center justify-between px-5 md:px-12 xl:px-20">
-        <Link href="/" className="flex items-center gap-2">
-          <BrandLogo size={32} className="h-8 w-8" alt="Vessel logo" />
-          <span className="font-display text-xl font-bold leading-tight tracking-tight text-[#F4F8FA]">
-            Vessel
-          </span>
+        <Link href="/" className="flex items-center" aria-label="Vessel home">
+          <BrandLogo
+            variant="wordmark"
+            tone="light"
+            size={32}
+            className="h-8"
+            alt="Vessel"
+          />
         </Link>
 
         <div className="hidden items-center gap-8 lg:flex">

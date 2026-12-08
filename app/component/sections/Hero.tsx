@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useHeroScrollProgress } from '../animations/HeroSequence';
 import { getScenePalette } from '../3d/sceneTheme';
+import { BrandSpinner } from '../BrandSpinner';
 
 const VesselScene = dynamic(
   () => import('../3d/VesselScene').then((m) => m.VesselScene),
@@ -15,7 +16,14 @@ const VesselScene = dynamic(
 
 function HeroSceneLoading() {
   const gradient = getScenePalette('dark').fallback.gradient;
-  return <div className="absolute inset-0" style={{ background: gradient }} />;
+  return (
+    <div
+      className="absolute inset-0 flex items-center justify-center"
+      style={{ background: gradient }}
+    >
+      <BrandSpinner size={88} tone="light" label="Loading scene" />
+    </div>
+  );
 }
 
 export function Hero() {
