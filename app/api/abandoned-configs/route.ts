@@ -6,7 +6,7 @@ import {
 import type { ConfiguratorDraft } from '@/lib/commerce/configurator';
 import { isDatabaseConfigured } from '@/prisma/db';
 
-/** Public beacon — configurator drafts with contact or progress. */
+/** Public beacon , configurator drafts with contact or progress. */
 export async function POST(request: Request) {
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ ok: false, skipped: true }, { status: 200 });

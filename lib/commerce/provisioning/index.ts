@@ -1,5 +1,5 @@
 /**
- * Provisioning — auto account + deployment job after verified payment.
+ * Provisioning , auto account + deployment job after verified payment.
  */
 import { Resend } from 'resend';
 import { db, isDatabaseConfigured } from '@/prisma/db';
@@ -41,7 +41,7 @@ async function notifyOps(job: {
   const notificationEmail = process.env.DEMO_NOTIFICATION_EMAIL;
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   if (!process.env.RESEND_API_KEY || !notificationEmail || !fromEmail) {
-    console.info('[provisioning] Ops notify skipped — email not configured.', job.id);
+    console.info('[provisioning] Ops notify skipped , email not configured.', job.id);
     return;
   }
 
@@ -50,7 +50,7 @@ async function notifyOps(job: {
   await resend.emails.send({
     from: fromEmail,
     to: notificationEmail,
-    subject: `[Vessel] Deployment queued — ${job.orgName}`,
+    subject: `[Vessel] Deployment queued , ${job.orgName}`,
     text: [
       'New paid order ready for implementation.',
       '',
@@ -71,7 +71,7 @@ async function sendWelcomeEmail(input: {
 }) {
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   if (!process.env.RESEND_API_KEY || !fromEmail) {
-    console.info('[provisioning] Welcome email skipped — email not configured.');
+    console.info('[provisioning] Welcome email skipped , email not configured.');
     return false;
   }
 
@@ -80,7 +80,7 @@ async function sendWelcomeEmail(input: {
   const { error } = await resend.emails.send({
     from: fromEmail,
     to: input.adminEmail,
-    subject: `Welcome to Vessel — ${input.orgName}`,
+    subject: `Welcome to Vessel , ${input.orgName}`,
     text: [
       `Hello ${input.adminName},`,
       '',
@@ -88,7 +88,7 @@ async function sendWelcomeEmail(input: {
       '',
       'Our implementation team will reach out shortly with next steps, access details, and training schedule.',
       '',
-      '— Vessel',
+      ', Vessel',
     ].join('\n'),
   });
 
@@ -224,7 +224,7 @@ export function serializeDeployment(job: Awaited<ReturnType<typeof getDeployment
   };
 }
 
-/** Best-effort hook from payment — never fail the payment path. */
+/** Best-effort hook from payment , never fail the payment path. */
 export async function tryEnqueueProvisioning(orderId: string) {
   try {
     return await enqueueProvisioning(orderId);

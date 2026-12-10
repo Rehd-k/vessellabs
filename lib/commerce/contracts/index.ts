@@ -34,7 +34,7 @@ export function renderLicenceAgreement(snapshot: ContractSnapshot): {
   bodyMarkdown: string;
   contentHash: string;
 } {
-  const title = `Vessel Software Licence — ${snapshot.productName}`;
+  const title = `Vessel Software Licence , ${snapshot.productName}`;
   const issued = new Date().toISOString().slice(0, 10);
   const bodyMarkdown = `# ${title}
 
@@ -79,7 +79,7 @@ Except where prohibited by law, Vessel’s aggregate liability under this Agreem
 
 ---
 
-Vessel — software for organisations charting their next destination.
+Vessel , software for organisations charting their next destination.
 `;
 
   const contentHash = createHash('sha256').update(bodyMarkdown).digest('hex');
@@ -172,7 +172,7 @@ export interface ClickwrapSignInput {
   userAgent?: string;
 }
 
-/** In-app clickwrap e-sign provider — swap for DocuSign/HelloSign later via SignatureMethod.external. */
+/** In-app clickwrap e-sign provider , swap for DocuSign/HelloSign later via SignatureMethod.external. */
 export async function signContractClickwrap(input: ClickwrapSignInput) {
   if (!isDatabaseConfigured()) {
     throw new ContractError('DATABASE_URL is not configured.', 'NOT_CONFIGURED');

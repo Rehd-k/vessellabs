@@ -74,7 +74,7 @@ function ReturnContent() {
 
         setStatus('pending');
         setMessage(
-          'Payment is still pending webhook confirmation. You can refresh this page shortly — we never mark orders paid from the browser redirect alone.',
+          'Payment is still pending webhook confirmation. You can refresh this page shortly , we never mark orders paid from the browser redirect alone.',
         );
       } catch {
         if (!cancelled) {

@@ -32,7 +32,7 @@ export default async function AdminOrdersPage() {
             >
               {order.publicId}
             </Link>,
-            order.organisation.orgName || '—',
+            order.organisation.orgName || ',',
             order.productName,
             <StatusPill key={`${order.id}-status`} status={order.status} />,
             order.monthlyCustom ? 'Custom' : formatNaira(order.monthlyAmount),

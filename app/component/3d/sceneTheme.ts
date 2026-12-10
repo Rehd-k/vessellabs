@@ -22,7 +22,7 @@ export type ScenePalette = {
     top: string;
     mid: string;
     horizon: string;
-    /** Colour just below the horizon — matches distant sea so the join disappears. */
+    /** Colour just below the horizon , matches distant sea so the join disappears. */
     sea: string;
     glow: string;
     glowStrength: number;
@@ -53,7 +53,7 @@ export type ScenePalette = {
   };
 };
 
-/** Midnight ocean — cinematic dark hero. */
+/** Midnight ocean , cinematic dark hero. */
 export const darkScenePalette: ScenePalette = {
   clear: '#071725',
   fog: '#122A3A',
@@ -106,7 +106,7 @@ export const darkScenePalette: ScenePalette = {
 };
 
 /**
- * Ice-band light hero — bright sky that still meets the sea with haze,
+ * Ice-band light hero , bright sky that still meets the sea with haze,
  * not a hard white cut-off.
  */
 export const lightScenePalette: ScenePalette = {

@@ -7,13 +7,13 @@ const CAPABILITIES = [
     title: 'Software Engineering',
     summary: 'Web applications, mobile applications, enterprise platforms and bespoke systems.',
     detail:
-      'From product MVPs to multi-tenant platforms — we design, build and ship production software with clear architecture and maintainable delivery.',
+      'From product MVPs to multi-tenant platforms , we design, build and ship production software with clear architecture and maintainable delivery.',
   },
   {
     title: 'Healthcare Technology',
     summary: 'Clinical management, diagnostics, interoperability and digital healthcare.',
     detail:
-      'Helty and its family products are engineered around real clinical and laboratory operations — not generic CRM templates.',
+      'Helty and its family products are engineered around real clinical and laboratory operations , not generic CRM templates.',
   },
   {
     title: 'Business Automation',
@@ -25,7 +25,7 @@ const CAPABILITIES = [
     title: 'Artificial Intelligence',
     summary: 'Intelligent assistants, document processing, analytics and AI-enabled workflows.',
     detail:
-      'Practical AI layered onto operational systems — assistants, extraction and decision support where it creates measurable value.',
+      'Practical AI layered onto operational systems , assistants, extraction and decision support where it creates measurable value.',
   },
   {
     title: 'Cloud & Infrastructure',

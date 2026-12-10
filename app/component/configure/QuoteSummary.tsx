@@ -56,7 +56,7 @@ export function QuoteSummaryPanel({
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-on-surface-variant">Package</dt>
-          <dd className="font-medium text-on-surface">{tierName || '—'}</dd>
+          <dd className="font-medium text-on-surface">{tierName || ','}</dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-on-surface-variant">Support</dt>
@@ -75,7 +75,7 @@ export function QuoteSummaryPanel({
           <div>
             <p className="font-display text-lg font-semibold text-on-surface">Consultation required</p>
             <p className="mt-2 text-sm text-on-surface-variant">
-              Enterprise and custom scope are priced with our team — not a catalogue estimate.
+              Enterprise and custom scope are priced with our team , not a catalogue estimate.
             </p>
           </div>
         ) : (

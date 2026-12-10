@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     const timestamp = new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' });
 
     const emailBody = `
-New Demo Request — Vessel
+New Demo Request , Vessel
 
 Product: ${productName}
 Submitted: ${timestamp}
@@ -100,7 +100,7 @@ ${message || 'Not provided'}
       from: fromEmail,
       to: notificationEmail,
       replyTo: email,
-      subject: `[Vessel] Demo Request: ${productName} — ${company}`,
+      subject: `[Vessel] Demo Request: ${productName} , ${company}`,
       text: emailBody,
     });
 

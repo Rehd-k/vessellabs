@@ -11,7 +11,7 @@ export function ConfiguratorTeaser() {
           Configure your solution. See the price. Ready for departure.
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-on-surface-variant">
-          Choose your industry, scale, package and modules. Transparent pricing from day one — no
+          Choose your industry, scale, package and modules. Transparent pricing from day one , no
           waiting on a quotation to understand what you&apos;re buying.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

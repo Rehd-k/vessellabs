@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 
 export const metadata: Metadata = {
-    title: "Careers — Vessel Studio",
+    title: "Careers , Vessel Studio",
     description: "Explore open roles at Vessel, a Nigerian ICT firm building solutions across industries",
 };
 

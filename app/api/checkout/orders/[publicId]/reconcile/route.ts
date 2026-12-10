@@ -8,7 +8,7 @@ import {
 
 type Params = { params: Promise<{ publicId: string }> };
 
-/** Server-side Paystack verify after redirect — does not trust the browser alone. */
+/** Server-side Paystack verify after redirect , does not trust the browser alone. */
 export async function POST(_request: Request, { params }: Params) {
   const { publicId } = await params;
   try {

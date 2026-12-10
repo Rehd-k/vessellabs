@@ -135,7 +135,7 @@ export const WorkflowAutomationDiagram: React.FC = () => {
     <div className="glass-card flex flex-col items-center rounded-2xl p-6 shadow-none md:p-8">
       <h3 className="mb-2 font-display text-xl font-bold text-on-surface">Product Workflow Example</h3>
       <p className="mb-8 max-w-md text-center text-sm text-on-surface-variant">
-        See how Helty automates a patient visit — from appointment to billing — without manual handoffs.
+        See how Helty automates a patient visit , from appointment to billing , without manual handoffs.
       </p>
 
       <div className="relative flex w-full max-w-2xl items-center justify-between">

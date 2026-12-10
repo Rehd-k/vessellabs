@@ -109,7 +109,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
 
       {success && (
         <div className="mb-6 rounded-lg border border-emerald-400/30 bg-emerald-500/10 p-4">
-          <p className="font-medium text-emerald-500">Thanks — your request was submitted. We&apos;ll be in touch shortly.</p>
+          <p className="font-medium text-emerald-500">Thanks , your request was submitted. We&apos;ll be in touch shortly.</p>
         </div>
       )}
 
@@ -194,7 +194,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ industry, onSubmit }) => {
             <option value="">Select a product...</option>
             {PRODUCT_LIST.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.productName} — {p.name}
+                {p.productName} , {p.name}
               </option>
             ))}
           </select>

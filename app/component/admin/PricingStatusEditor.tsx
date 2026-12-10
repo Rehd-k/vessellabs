@@ -45,7 +45,7 @@ export function PricingStatusEditor({
         return;
       }
       if (typeof data.catalogueVersion === 'number') setVersion(data.catalogueVersion);
-      setMessage(`Saved — catalogue version ${data.catalogueVersion}`);
+      setMessage(`Saved , catalogue version ${data.catalogueVersion}`);
       router.refresh();
     } catch {
       setMessage('Save failed');

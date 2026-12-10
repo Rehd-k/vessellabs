@@ -1,5 +1,5 @@
 export function formatNaira(amount: number | null | undefined): string {
-  if (amount == null || Number.isNaN(amount)) return '—';
+  if (amount == null || Number.isNaN(amount)) return ',';
   return new Intl.NumberFormat('en-NG', {
     style: 'currency',
     currency: 'NGN',
@@ -8,9 +8,9 @@ export function formatNaira(amount: number | null | undefined): string {
 }
 
 export function formatDate(value: string | Date | null | undefined): string {
-  if (!value) return '—';
+  if (!value) return ',';
   const date = typeof value === 'string' ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return ',';
   return new Intl.DateTimeFormat('en-NG', {
     dateStyle: 'medium',
     timeStyle: 'short',

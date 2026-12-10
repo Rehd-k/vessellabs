@@ -90,7 +90,7 @@ export const IndustryDemoPage: React.FC<IndustryDemoPageProps> = ({ config, onBa
             <div
               className={`mb-6 inline-flex rounded-full border border-glass-border px-4 py-2 ${config.colors.badge}`}
             >
-              {config.productName} — for {config.name}
+              {config.productName} , for {config.name}
             </div>
             <h1 className="mb-6 font-display text-4xl font-bold text-on-surface md:text-5xl">{config.tagline}</h1>
             <p className="text-xl leading-relaxed text-on-surface-variant">{config.description}</p>

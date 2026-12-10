@@ -193,7 +193,7 @@ export async function voidQuotation(publicId: string) {
   const existing = await getQuotationByPublicId(publicId);
   if (existing.status === 'signed') {
     throw new QuotationError(
-      'Signed quotations cannot be voided in place — create a superseding quote.',
+      'Signed quotations cannot be voided in place , create a superseding quote.',
       'IMMUTABLE',
     );
   }

@@ -15,7 +15,7 @@ export interface ProductPageContent {
   engineered: string;
   outcomes: string[];
   capabilities: { title: string; description: string }[];
-  /** Only real product UI assets — leave empty until screenshots exist */
+  /** Only real product UI assets , leave empty until screenshots exist */
   media: ProductMedia[];
   relatedSlugs: string[];
 }
@@ -24,7 +24,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
   helty: {
     headline: 'Hospital and clinic operations, engineered as one voyage.',
     challenge:
-      'Healthcare teams juggle intake, wards, billing, and compliance across disconnected tools — slowing care and obscuring the operational picture.',
+      'Healthcare teams juggle intake, wards, billing, and compliance across disconnected tools , slowing care and obscuring the operational picture.',
     engineered:
       'Helty unifies clinical and administrative workflows so hospitals and clinics can move patients, staff, and revenue with clarity.',
     outcomes: [
@@ -44,7 +44,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
       },
       {
         title: 'Premium modules',
-        description: 'Telemedicine, ICU, radiology, blood bank, and more — add only what you need.',
+        description: 'Telemedicine, ICU, radiology, blood bank, and more , add only what you need.',
       },
     ],
     media: [],
@@ -73,7 +73,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
       },
       {
         title: 'Network scale',
-        description: 'Multi-branch licensing for diagnostic networks — with consultation for custom scope.',
+        description: 'Multi-branch licensing for diagnostic networks , with consultation for custom scope.',
       },
     ],
     media: [],
@@ -84,7 +84,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
     challenge:
       'Pharmacies lose margin to expired stock, fragmented dispensing, and weak multi-branch visibility.',
     engineered:
-      'Helty Pharmacy covers sales, prescriptions, batch tracking, and procurement — from a single counter to a chain.',
+      'Helty Pharmacy covers sales, prescriptions, batch tracking, and procurement , from a single counter to a chain.',
     outcomes: [
       'Sales and dispensing with inventory sync',
       'Batch and expiry tracking',
@@ -111,7 +111,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
   'avira-suite': {
     headline: 'Hospitality operations from front desk to kitchen, in one suite.',
     challenge:
-      'Hotels and restaurants run bookings, tables, kitchen, and inventory in silos — guests feel the friction.',
+      'Hotels and restaurants run bookings, tables, kitchen, and inventory in silos , guests feel the friction.',
     engineered:
       'Avira Suite coordinates hospitality operations so service, stock, and reporting stay in sync across outlets.',
     outcomes: [
@@ -171,7 +171,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
     challenge:
       'Distributors struggle to see stock, routes, and deliveries as one continuous operation.',
     engineered:
-      'RouteFlow gives end-to-end visibility — warehouse picking, fleet telematics, and delivery orchestration.',
+      'RouteFlow gives end-to-end visibility , warehouse picking, fleet telematics, and delivery orchestration.',
     outcomes: [
       'Warehouse and picking visibility',
       'Route optimisation and fleet monitoring',
@@ -251,7 +251,7 @@ const CONTENT: Record<string, Omit<ProductPageContent, 'slug'>> = {
     relatedSlugs: ['clearledger', 'helty'],
   },
   shoppulse: {
-    headline: 'Omnichannel retail — inventory, POS, and loyalty in one pulse.',
+    headline: 'Omnichannel retail , inventory, POS, and loyalty in one pulse.',
     challenge:
       'Retailers lose sales when in-store and online stock, promotions, and checkout disagree.',
     engineered:

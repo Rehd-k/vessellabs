@@ -19,9 +19,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const destination = getIndustryById(id);
-  if (!destination) return { title: 'Industry — Vessel' };
+  if (!destination) return { title: 'Industry , Vessel' };
   return {
-    title: `${destination.name} — Vessel`,
+    title: `${destination.name} , Vessel`,
     description: destination.description,
   };
 }

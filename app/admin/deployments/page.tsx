@@ -35,7 +35,7 @@ export default async function AdminDeploymentsPage() {
           </div>,
           job.productName,
           <div key={`${job.id}-contact`}>
-            <p>{job.contactName || '—'}</p>
+            <p>{job.contactName || ','}</p>
             <p className="font-mono text-[11px] text-on-surface-variant">{job.contactEmail}</p>
           </div>,
           <StatusPill key={`${job.id}-status`} status={job.status} />,

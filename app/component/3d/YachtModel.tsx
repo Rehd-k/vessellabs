@@ -18,7 +18,7 @@ type YachtModelProps = {
 
 /**
  * Loads the configured vessel GLB. Suspends to the parent SceneLoader (spinning
- * logo) until ready — no procedural ship in between. Falls back to
+ * logo) until ready , no procedural ship in between. Falls back to
  * YachtPlaceholder on error or when yachtConfig.usePlaceholder is true.
  */
 export function YachtModel({

@@ -91,7 +91,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     appDomain: "avirasuite.com",
     name: "Hospitality",
     tagline: "Five-Star Service Automation",
-    description: "Complete hospitality management for hotels, restaurants, and venues — bookings, tables, staff, and guest experience in one dedicated suite.",
+    description: "Complete hospitality management for hotels, restaurants, and venues , bookings, tables, staff, and guest experience in one dedicated suite.",
     colors: brandColors,
     icon: Hotel,
     features: [
@@ -107,7 +107,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     appDomain: "shelfsense.app",
     name: "Supermarkets",
     tagline: "High-Volume Retail Velocity",
-    description: "Supermarket operations software built for high-frequency transactions — checkout speed, shelf inventory, and loss prevention.",
+    description: "Supermarket operations software built for high-frequency transactions , checkout speed, shelf inventory, and loss prevention.",
     colors: brandColors,
     icon: Store,
     features: [
@@ -155,7 +155,7 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     appDomain: "superstaff.app",
     name: "Education",
     tagline: "Connected Learning & Campus Operations",
-    description: "Campus and workforce management for schools and universities — attendance, scheduling, and staff operations.",
+    description: "Campus and workforce management for schools and universities , attendance, scheduling, and staff operations.",
     colors: brandColors,
     icon: GraduationCap,
     features: [

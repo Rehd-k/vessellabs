@@ -305,14 +305,14 @@ export async function applyVerifiedPayment(input: {
 
   const paidOrder = await getOrderById(order.id);
 
-  // Phase 6 — best-effort; payment success must not fail if provisioning errors.
+  // Phase 6 , best-effort; payment success must not fail if provisioning errors.
   const { tryEnqueueProvisioning } = await import('../provisioning');
   await tryEnqueueProvisioning(paidOrder.id);
 
   return { duplicate: false as const, order: paidOrder };
 }
 
-/** Server-side verify after redirect — still does not trust the browser alone. */
+/** Server-side verify after redirect , still does not trust the browser alone. */
 export async function reconcilePaystackReference(reference: string) {
   if (!isPaystackConfigured()) {
     throw new OrderError('PAYSTACK_SECRET_KEY is not configured.', 'PAYSTACK');

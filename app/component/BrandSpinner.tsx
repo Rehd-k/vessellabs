@@ -9,7 +9,7 @@ interface BrandSpinnerProps {
   label?: string;
 }
 
-/** Spinning just_wheel mark — rAF rotate so progress re-renders / reduced-motion CSS cannot freeze it. */
+/** Spinning just_wheel mark , rAF rotate so progress re-renders / reduced-motion CSS cannot freeze it. */
 export const BrandSpinner = memo(function BrandSpinner({
   size = 72,
   className = '',

@@ -4,7 +4,7 @@ import { SecondaryPageShell } from '../component/SecondaryPageShell';
 import { FLEET, formatFromPrice, getProductPricing } from '@/lib/commerce';
 
 export const metadata: Metadata = {
-  title: 'Products — Vessel',
+  title: 'Products , Vessel',
   description:
     'Explore the Vessel fleet: Helty, Helty Diagnostics, Helty Pharmacy, Avira Suite, Shelf Sense, and more.',
 };

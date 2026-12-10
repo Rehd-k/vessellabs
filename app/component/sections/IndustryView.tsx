@@ -34,7 +34,7 @@ const IndustryHero = ({
             Back to products
           </button>
           <SectionBadge className={`mt-4 border border-glass-border ${config.colors.badge}`}>
-            {config.productName} — for {config.name}
+            {config.productName} , for {config.name}
           </SectionBadge>
           <h1 className="mt-6 mb-6 font-display text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl md:text-6xl">
             {config.tagline}

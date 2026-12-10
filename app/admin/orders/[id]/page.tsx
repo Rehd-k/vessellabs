@@ -74,19 +74,19 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           <dl className="mt-4 space-y-2 text-sm">
             <div>
               <dt className="text-on-surface-variant">Name</dt>
-              <dd className="font-medium">{order.organisation.orgName || '—'}</dd>
+              <dd className="font-medium">{order.organisation.orgName || ','}</dd>
             </div>
             <div>
               <dt className="text-on-surface-variant">Contact</dt>
               <dd>
-                {order.organisation.contactName || '—'}
+                {order.organisation.contactName || ','}
                 <br />
                 <span className="font-mono text-xs">{order.organisation.contactEmail}</span>
               </dd>
             </div>
             <div>
               <dt className="text-on-surface-variant">Phone</dt>
-              <dd>{order.organisation.contactPhone || '—'}</dd>
+              <dd>{order.organisation.contactPhone || ','}</dd>
             </div>
           </dl>
         </AdminCard>
@@ -100,7 +100,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           </div>
           <p className="mt-2 text-sm text-on-surface-variant">{order.contract.title}</p>
           <p className="mt-2 font-mono text-[11px] text-on-surface-variant">
-            Signer: {order.contract.signerName || '—'} · {formatDate(order.contract.signedAt)}
+            Signer: {order.contract.signerName || ','} · {formatDate(order.contract.signedAt)}
           </p>
           <pre className="mt-4 max-h-80 overflow-auto rounded-xl bg-surface-low/70 p-4 font-mono text-xs whitespace-pre-wrap text-on-surface">
             {order.contract.bodyMarkdown}

@@ -30,9 +30,9 @@ export default async function AdminEnquiriesPage() {
               <p className="font-medium">{enquiry.name}</p>
               <p className="font-mono text-[11px] text-on-surface-variant">{enquiry.email}</p>
             </div>,
-            enquiry.company || enquiry.subject || '—',
+            enquiry.company || enquiry.subject || ',',
             <p key={`${enquiry.id}-msg`} className="max-w-xs text-xs text-on-surface-variant line-clamp-3">
-              {enquiry.message || '—'}
+              {enquiry.message || ','}
             </p>,
             <div key={`${enquiry.id}-status`} className="space-y-2">
               <StatusPill status={enquiry.status} />

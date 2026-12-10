@@ -476,7 +476,7 @@ function CheckoutContent() {
                   {order?.contract?.title ?? 'Licence agreement'}
                 </h2>
                 <p className="font-mono text-xs text-on-surface-variant">
-                  Version {order?.contract?.version ?? '—'} · clickwrap e-sign
+                  Version {order?.contract?.version ?? ','} · clickwrap e-sign
                 </p>
                 <div className="max-h-80 overflow-y-auto whitespace-pre-wrap rounded-xl border border-glass-border bg-surface/40 p-4 text-sm leading-relaxed text-on-surface-variant">
                   {order?.contract?.bodyMarkdown ?? 'Generate the contract to continue.'}
@@ -505,7 +505,7 @@ function CheckoutContent() {
                       Our team will follow up with a tailored commercial schedule.
                     </p>
                     <Link
-                      href={`/contact?subject=${encodeURIComponent(`Consultation — ${order?.productName ?? product?.name ?? 'Vessel'}`)}`}
+                      href={`/contact?subject=${encodeURIComponent(`Consultation , ${order?.productName ?? product?.name ?? 'Vessel'}`)}`}
                       className="btn-primary-bloom inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold"
                     >
                       Talk to our team
@@ -515,7 +515,7 @@ function CheckoutContent() {
                   <>
                     <p className="text-on-surface-variant">
                       You will pay the implementation fee now via Paystack (₦). Subscription billing
-                      continues monthly after go-live. Paid status is confirmed by webhook — not by
+                      continues monthly after go-live. Paid status is confirmed by webhook , not by
                       this browser redirect alone.
                     </p>
                     <p className="font-mono text-2xl text-surface-tint">

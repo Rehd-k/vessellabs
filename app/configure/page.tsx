@@ -183,7 +183,7 @@ function ConfigureContent() {
                 Let&apos;s find the right vessel.
               </h1>
               <p className="mt-3 max-w-xl text-on-surface-variant">
-                Chart your course for {product.name}. Pricing updates live as you configure —
+                Chart your course for {product.name}. Pricing updates live as you configure ,
                 enterprise and custom scope go to consultation.
               </p>
 
@@ -488,7 +488,7 @@ function ConfigureContent() {
                       <h2 className="font-display text-xl font-semibold text-on-surface">Review</h2>
                       <p className="mt-2 text-sm text-on-surface-variant">
                         Confirm the configuration before checkout. Payment and contracts arrive in a
-                        later phase — this step hands off a clean quote.
+                        later phase , this step hands off a clean quote.
                       </p>
                     </div>
 
@@ -507,7 +507,7 @@ function ConfigureContent() {
                             Package
                           </dt>
                           <dd className="mt-1 font-display font-semibold text-on-surface">
-                            {selectedTier?.name ?? '—'}
+                            {selectedTier?.name ?? ','}
                           </dd>
                         </div>
                         {selectedFacility ? (
@@ -528,7 +528,7 @@ function ConfigureContent() {
                           <dt className="font-mono text-xs uppercase tracking-[0.14em] text-on-surface-variant">
                             Support
                           </dt>
-                          <dd className="mt-1 text-on-surface">{selectedSupport?.name ?? '—'}</dd>
+                          <dd className="mt-1 text-on-surface">{selectedSupport?.name ?? ','}</dd>
                         </div>
                         <div>
                           <dt className="font-mono text-xs uppercase tracking-[0.14em] text-on-surface-variant">
@@ -646,9 +646,9 @@ function ConfigureContent() {
                 pricing={pricing}
                 draft={draft}
                 quote={quote}
-                tierName={selectedTier?.name ?? '—'}
+                tierName={selectedTier?.name ?? ','}
                 facilityLabel={selectedFacility?.label}
-                supportName={selectedSupport?.name ?? '—'}
+                supportName={selectedSupport?.name ?? ','}
                 primaryLabel={primaryLabel}
                 onPrimaryAction={() => void proceedToCheckout()}
                 primaryDisabled={handoffBusy}
@@ -663,9 +663,9 @@ function ConfigureContent() {
         pricing={pricing}
         draft={draft}
         quote={quote}
-        tierName={selectedTier?.name ?? '—'}
+        tierName={selectedTier?.name ?? ','}
         facilityLabel={selectedFacility?.label}
-        supportName={selectedSupport?.name ?? '—'}
+        supportName={selectedSupport?.name ?? ','}
         primaryLabel={primaryLabel}
         onPrimaryAction={() => {
           if (step < STEPS.length - 1) goNext();

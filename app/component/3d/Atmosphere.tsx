@@ -3,7 +3,7 @@
 import { getScenePalette, type SceneMode } from './sceneTheme';
 
 /**
- * Distance fog only — no soft glow blobs that read as blur over the ship.
+ * Distance fog only , no soft glow blobs that read as blur over the ship.
  */
 export function Atmosphere({ mode = 'dark' }: { mode?: SceneMode }) {
   const palette = getScenePalette(mode);

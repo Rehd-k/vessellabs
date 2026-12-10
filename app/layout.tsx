@@ -20,11 +20,11 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vessel — Technology that takes you further",
+  title: "Technology that takes you further",
   description:
     "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
   openGraph: {
-    title: "Vessel — Technology that takes you further",
+    title: "Technology that takes you further",
     description:
       "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
     siteName: "Vessel",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vessel — Technology that takes you further",
+    title: "Technology that takes you further",
     description:
       "Your ambition. Our vessel. A new destination. Vessel builds intelligent technology that carries businesses, industries and ambitious ideas further.",
   },

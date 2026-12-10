@@ -25,7 +25,7 @@ export async function GET(_request: Request, { params }: Params) {
   }
 }
 
-/** Status transitions only — commercial lines stay frozen. */
+/** Status transitions only , commercial lines stay frozen. */
 export async function PATCH(request: Request, { params }: Params) {
   const { publicId } = await params;
   try {

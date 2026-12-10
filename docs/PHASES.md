@@ -1,4 +1,4 @@
-# Vessel website — phase handoff
+# Vessel website , phase handoff
 
 Brand: **Vessel**. Currency: **₦ primary**, multi-currency later.  
 Deployment model: **auto account + human implementation** after verified payment.  
@@ -11,9 +11,9 @@ Pricing UX: **from ₦X** with Enterprise → consultation. Seeds live in `lib/c
 - Commerce scaffold under `lib/commerce/`
 - Stub routes: `/configure`, `/checkout`, `/admin`
 
-## Phase 2 — Product + industry deep pages
+## Phase 2 , Product + industry deep pages
 
-**Status:** done — `/products`, `/products/[slug]`, `/industries`, `/industries/[id]`.
+**Status:** done , `/products`, `/products/[slug]`, `/industries`, `/industries/[id]`.
 
 Checklist:
 
@@ -23,9 +23,9 @@ Checklist:
 4. [x] Explore → product page; Get started → `/configure?product=<slug>`
 5. [x] Keep marketing pages server-rendered where possible
 
-## Phase 3 — Full configurator UX
+## Phase 3 , Full configurator UX
 
-**Status:** done — `/configure` stages 1–5 wired to `calculateQuote`, draft persistence, consultation path.
+**Status:** done , `/configure` stages 1–5 wired to `calculateQuote`, draft persistence, consultation path.
 
 Checklist:
 
@@ -33,11 +33,11 @@ Checklist:
 2. [x] Call `calculateQuote` on every change; sticky summary desktop / sheet mobile
 3. [x] Persist draft config in `localStorage` (abandoned-config capture later)
 4. [x] Enterprise / custom paths → consultation CTA, not fake prices
-5. [x] No payment yet — CTA goes to `/checkout` stub or contact
+5. [x] No payment yet , CTA goes to `/checkout` stub or contact
 
-## Phase 4 — Pricing engine + persistence
+## Phase 4 , Pricing engine + persistence
 
-**Status:** done — Prisma 8 + Postgres catalogue, seed from `lib/commerce/pricing/*`, admin APIs, immutable quotations.
+**Status:** done , Prisma 8 + Postgres catalogue, seed from `lib/commerce/pricing/*`, admin APIs, immutable quotations.
 
 Checklist:
 
@@ -52,9 +52,9 @@ Setup:
 - One-shot: `npm run db:setup` (creates a Prisma Postgres DB, writes `.env`, inits, seeds)
 - Or manual: copy `.env.example` → `.env`, set `DATABASE_URL`, then `npm run db:emit && npm run db:init && npm run db:seed`
 
-## Phase 5 — Checkout + contracts + Paystack
+## Phase 5 , Checkout + contracts + Paystack
 
-**Status:** done — `/checkout` stages, clickwrap contracts, Paystack init + idempotent webhook.
+**Status:** done , `/checkout` stages, clickwrap contracts, Paystack init + idempotent webhook.
 
 Checklist:
 
@@ -69,9 +69,9 @@ Setup:
 1. `npm run db:emit && npm run db:update` (adds orders / contracts / payment_events)
 2. Set `PAYSTACK_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, and webhook URL → `/api/webhooks/paystack`
 
-## Phase 6 — Provisioning
+## Phase 6 , Provisioning
 
-**Status:** done — paid orders enqueue org account + deployment job; admin advances status.
+**Status:** done , paid orders enqueue org account + deployment job; admin advances status.
 
 Checklist:
 
@@ -80,9 +80,9 @@ Checklist:
 3. [x] Status tracker for human implementation
 4. [x] Wire `lib/commerce/provisioning`
 
-## Phase 7 — Admin dashboard
+## Phase 7 , Admin dashboard
 
-**Status:** done — auth-gated `/admin` with commercial operations console.
+**Status:** done , auth-gated `/admin` with commercial operations console.
 
 Checklist:
 
@@ -97,9 +97,9 @@ Setup:
 2. Set `ADMIN_PASSWORD` (and optionally `ADMIN_SESSION_SECRET`)
 3. Sign in at `/admin/login`
 
-## Phase 8 — Polish + launch
+## Phase 8 , Polish + launch
 
-**Status:** in progress — brand lock-in, homepage IA, configure→checkout handoff, 3D gating, SEO/admin polish landed; legal + webhook e2e still open.
+**Status:** in progress , brand lock-in, homepage IA, configure→checkout handoff, 3D gating, SEO/admin polish landed; legal + webhook e2e still open.
 
 Checklist:
 

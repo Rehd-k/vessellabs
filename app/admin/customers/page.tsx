@@ -32,9 +32,9 @@ export default async function AdminCustomersPage() {
             ) : null}
           </div>,
           <div key={`${customer.key}-contact`}>
-            <p>{customer.contactName || '—'}</p>
+            <p>{customer.contactName || ','}</p>
             <p className="font-mono text-[11px] text-on-surface-variant">
-              {customer.contactEmail || '—'}
+              {customer.contactEmail || ','}
             </p>
           </div>,
           String(customer.orderCount),

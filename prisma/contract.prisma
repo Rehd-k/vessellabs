@@ -114,7 +114,7 @@ model ProductPricing {
   productId                    String        @unique
   status                       PricingStatus
   disclaimer                   String?
-  /// Catalogue currency default — always NGN for Nigeria-first launch.
+  /// Catalogue currency default , always NGN for Nigeria-first launch.
   currency                     CurrencyCode  @default(NGN)
   fromMonthlyAmount            Int
   fromMonthlyCurrency          CurrencyCode  @default(NGN)
@@ -260,7 +260,7 @@ model QuotationLine {
   @@map("quotation_lines")
 }
 
-/// Checkout order — links a frozen quote to org details, contract, and payment.
+/// Checkout order , links a frozen quote to org details, contract, and payment.
 model CommerceOrder {
   id                        String       @id @onCreate(cuid(2))
   publicId                  String       @unique
@@ -317,7 +317,7 @@ model LicenceContract {
   @@map("licence_contracts")
 }
 
-/// Idempotent payment webhook ledger — never mark paid from browser redirect alone.
+/// Idempotent payment webhook ledger , never mark paid from browser redirect alone.
 model PaymentEvent {
   id          String          @id @onCreate(cuid(2))
   provider    PaymentProvider

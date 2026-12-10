@@ -25,9 +25,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = getProductWithPage(slug);
-  if (!data) return { title: 'Product — Vessel' };
+  if (!data) return { title: 'Product , Vessel' };
   return {
-    title: `${data.product.name} — Vessel`,
+    title: `${data.product.name} , Vessel`,
     description: data.product.description,
   };
 }
@@ -147,7 +147,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </h2>
             <p className="mt-3 max-w-2xl text-on-surface-variant">
               Configure scale, package, and modules with live seed pricing. Enterprise and custom
-              scopes go to consultation — we never invent a fake number.
+              scopes go to consultation , we never invent a fake number.
             </p>
             {pricing.tiers.length > 0 && (
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

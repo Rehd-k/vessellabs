@@ -58,7 +58,7 @@ export function PricingAmountEditor({
         setMessage(data.error || 'Save failed');
         return;
       }
-      setMessage(`Amounts saved — catalogue version ${data.catalogueVersion}`);
+      setMessage(`Amounts saved , catalogue version ${data.catalogueVersion}`);
       router.refresh();
     } catch {
       setMessage('Save failed');

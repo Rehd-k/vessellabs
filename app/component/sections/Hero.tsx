@@ -63,7 +63,7 @@ export function Hero() {
               </Link>
             </div>
             <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.28em] text-[#A9BBC7]/80">
-              Vessel — technology &amp; engineering
+              Vessel , technology &amp; engineering
             </p>
           </div>
         </div>

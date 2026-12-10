@@ -10,6 +10,6 @@ export {
   listProductPricing,
 } from './pricing/engine';
 
-// Server-only modules (Prisma) — import from their paths, not this barrel:
+// Server-only modules (Prisma) , import from their paths, not this barrel:
 //   '@/lib/commerce/pricing/repository'
 //   '@/lib/commerce/quotations'

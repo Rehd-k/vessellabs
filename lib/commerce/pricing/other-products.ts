@@ -3,7 +3,7 @@ import type { ProductPricing } from './types';
 const proposed = (productId: string, monthly: number, implementation: number): ProductPricing => ({
   productId,
   status: 'proposed',
-  disclaimer: 'Proposed pricing — subject to change before public binding.',
+  disclaimer: 'Proposed pricing , subject to change before public binding.',
   fromMonthly: { amount: monthly, currency: 'NGN' },
   fromImplementation: { amount: implementation, currency: 'NGN' },
   tiers: [

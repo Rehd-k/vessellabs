@@ -68,7 +68,7 @@ void main() {
   float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
   fresnel = clamp(fresnel, 0.0, 1.0);
 
-  // Distance from camera on the water plane — drives horizon haze.
+  // Distance from camera on the water plane , drives horizon haze.
   float dist = length(vWorldPos.xz - cameraPosition.xz);
   float depthMix = smoothstep(6.0, 55.0, dist);
   vec3 base = mix(uShallowColor, uDeepColor, depthMix);
@@ -87,7 +87,7 @@ void main() {
   float micro = 0.015 * sin(vWorldPos.x * 1.3 + uTime * 0.4) * cos(vWorldPos.z * 1.1);
   water += micro * (1.0 - depthMix);
 
-  // Soft dissolve into sky/fog — removes the hard ocean edge.
+  // Soft dissolve into sky/fog , removes the hard ocean edge.
   float haze = smoothstep(uFadeStart, uFadeEnd, dist);
   water = mix(water, uFogColor, haze);
 

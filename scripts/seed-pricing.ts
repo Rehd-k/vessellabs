@@ -172,7 +172,7 @@ async function main() {
     await seedProduct(pricing);
   }
 
-  console.log(`Done — ${all.length} product pricing rows.`);
+  console.log(`Done , ${all.length} product pricing rows.`);
 }
 
 main()

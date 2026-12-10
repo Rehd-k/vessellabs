@@ -89,7 +89,7 @@ export function writeDraft(draft: ConfiguratorDraft): void {
       JSON.stringify({ ...draft, updatedAt: new Date().toISOString() }),
     );
   } catch {
-    // Quota / private mode — ignore; quote still works in-session.
+    // Quota / private mode , ignore; quote still works in-session.
   }
 }
 
@@ -153,7 +153,7 @@ export async function createCheckoutHandoff(
   });
   const data = await res.json();
   if (!res.ok) {
-    // Offline / DB unavailable — fall back to URL config so checkout still opens.
+    // Offline / DB unavailable , fall back to URL config so checkout still opens.
     return { href: checkoutHref(draft), publicId: '' };
   }
   const publicId = data.quotation?.publicId as string;
@@ -192,7 +192,7 @@ export function formatCadenceTotal(
 }
 
 export function consultationHref(productName: string, draft: ConfiguratorDraft): string {
-  const subject = encodeURIComponent(`Enterprise consultation — ${productName}`);
+  const subject = encodeURIComponent(`Enterprise consultation , ${productName}`);
   const lines = [
     `Product: ${productName}`,
     draft.orgName ? `Organisation: ${draft.orgName}` : null,

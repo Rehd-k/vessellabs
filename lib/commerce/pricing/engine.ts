@@ -63,7 +63,7 @@ export function calculateQuote(
       implementationTotal: 'custom',
       monthlyTotal: 'custom',
       requiresConsultation: true,
-      disclaimer: 'Unknown product — consultation required.',
+      disclaimer: 'Unknown product , consultation required.',
     };
   }
 
@@ -120,7 +120,7 @@ export function calculateQuote(
         label:
           branchCount === 1
             ? `${tier.name} subscription`
-            : `${tier.name} — branch ${i + 1}`,
+            : `${tier.name} , branch ${i + 1}`,
         amount: lineAmount,
         cadence: 'monthly',
       });

@@ -46,7 +46,7 @@ export const InfrastructureSection = () => {
             Seaworthy Engineering You Can Trust
           </h2>
           <p className="mb-6 text-lg leading-relaxed text-on-surface-variant">
-            Every Vessel product is built on a rock-solid hull — secure cloud infrastructure, encrypted data, and
+            Every Vessel product is built on a rock-solid hull , secure cloud infrastructure, encrypted data, and
             reliable uptime to weather any storm.
           </p>
 

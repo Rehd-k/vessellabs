@@ -7,9 +7,9 @@ import {
 } from '@/lib/commerce';
 
 export const metadata: Metadata = {
-  title: 'Industries — Vessel',
+  title: 'Industries , Vessel',
   description:
-    'Find the right Vessel for your organisation — healthcare, diagnostics, retail, hospitality, enterprise, and custom engineering.',
+    'Find the right Vessel for your organisation , healthcare, diagnostics, retail, hospitality, enterprise, and custom engineering.',
 };
 
 export default function IndustriesIndexPage() {
@@ -25,7 +25,7 @@ export default function IndustriesIndexPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-on-surface-variant">
             Tell us what kind of organisation you operate. We&apos;ll help you find the right
-            technology — without needing to know our product names first.
+            technology , without needing to know our product names first.
           </p>
         </div>
       </section>

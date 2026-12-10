@@ -5,7 +5,7 @@ import { verifyPaystackWebhookSignature } from '@/lib/commerce/paystack';
 export const runtime = 'nodejs';
 
 /**
- * Paystack webhook — signature-verified and idempotent.
+ * Paystack webhook , signature-verified and idempotent.
  * Paid status is only set here (or via server-side /reconcile verify), never from the browser redirect.
  */
 export async function POST(request: Request) {

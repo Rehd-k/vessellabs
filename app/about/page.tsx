@@ -117,7 +117,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-4 text-center font-display text-3xl font-bold text-primary md:text-4xl">Our Fleet</h2>
           <p className="mx-auto mb-12 max-w-2xl text-center text-on-surface-variant">
-            Part of our ICT voyage — each tool in the fleet is its own dedicated ship, built for a specific industry.
+            Part of our ICT voyage , each tool in the fleet is its own dedicated ship, built for a specific industry.
           </p>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
             {FLEET.map((p) => (
@@ -141,7 +141,7 @@ export default function AboutPage() {
             {[
               { icon: Zap, value: String(FLEET.length), label: 'Ships in the Fleet' },
               { icon: Users, value: 'Healthcare', label: 'Trusted by Ibom Multi Specialty Hospital' },
-              { icon: Globe, value: 'Uyo', label: 'Harbor — Nigeria' },
+              { icon: Globe, value: 'Uyo', label: 'Harbor , Nigeria' },
             ].map((stat) => (
               <div key={stat.label} className="ice-card rounded-xl p-6 text-center">
                 <stat.icon className="mx-auto mb-3 h-8 w-8 text-surface-tint" />

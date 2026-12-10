@@ -33,8 +33,8 @@ export default async function AdminAbandonedPage() {
           const resumeHref = `/configure?product=${product?.slug ?? row.productId}`;
           return [
             product?.name ?? row.productId,
-            row.orgName || '—',
-            row.contactEmail || '—',
+            row.orgName || ',',
+            row.contactEmail || ',',
             String(row.step + 1),
             formatDate(row.lastSeenAt),
             <Link

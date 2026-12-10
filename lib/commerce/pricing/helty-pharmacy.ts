@@ -7,7 +7,7 @@ import type { ProductPricing } from './types';
 export const heltyPharmacyPricing: ProductPricing = {
   productId: 'helty-pharmacy',
   status: 'proposed',
-  disclaimer: 'Proposed pricing — subject to change before public binding.',
+  disclaimer: 'Proposed pricing , subject to change before public binding.',
   fromMonthly: { amount: 25_000, currency: 'NGN' },
   fromImplementation: { amount: 150_000, currency: 'NGN' },
   facilityOptions: [

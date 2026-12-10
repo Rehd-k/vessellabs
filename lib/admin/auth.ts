@@ -14,7 +14,7 @@ export {
   verifyAdminPassword,
 } from './session-token';
 
-/** Server Components / route handlers — re-verify the cookie next to data. */
+/** Server Components / route handlers , re-verify the cookie next to data. */
 export async function getAdminSession(): Promise<{ ok: true } | null> {
   if (!isAdminAuthConfigured()) return null;
   try {

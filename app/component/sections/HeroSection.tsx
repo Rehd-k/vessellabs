@@ -18,7 +18,7 @@ export const HeroSection = () => {
           ICT solutions to help your business navigate and grow
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant md:text-xl">
-          Vessel delivers ICT solutions across industries — systems, integration, and a dedicated software
+          Vessel delivers ICT solutions across industries , systems, integration, and a dedicated software
           fleet including Helty, Avira Suite, Shelf Sense, and Super Staff.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

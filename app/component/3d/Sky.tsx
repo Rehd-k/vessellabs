@@ -60,7 +60,7 @@ export function Sky({ mode = 'dark' }: { mode?: SceneMode }) {
             col = mix(col, uSea * 0.72, smoothstep(-0.15, -0.7, y));
           }
 
-          // Horizon haze bloom — hides the sea/sky join.
+          // Horizon haze bloom , hides the sea/sky join.
           float band = exp(-pow(y * 18.0, 2.0));
           col = mix(col, uHorizon, band * 0.55);
 

@@ -27,7 +27,7 @@ export default async function AdminPricingPage({ searchParams }: Props) {
     <>
       <AdminPageHeader
         title="Pricing"
-        description="Catalogue versions freeze into quotations — edits bump version, never rewrite signed quotes."
+        description="Catalogue versions freeze into quotations , edits bump version, never rewrite signed quotes."
       />
 
       <DataTable
@@ -41,7 +41,7 @@ export default async function AdminPricingPage({ searchParams }: Props) {
             formatNaira(item.fromMonthly.amount),
             item.fromImplementation
               ? formatNaira(item.fromImplementation.amount)
-              : '—',
+              : ',',
             `v${item.catalogueVersion}`,
             <a
               key={`${item.productId}-link`}

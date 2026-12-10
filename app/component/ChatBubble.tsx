@@ -9,7 +9,7 @@ const WHATSAPP_URL =
 export default function ChatBubble() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Array<{ type: 'user' | 'bot'; text: string }>>([
-    { type: 'bot', text: 'Hi — how can we help you today?' },
+    { type: 'bot', text: 'Hi , how can we help you today?' },
   ]);
   const [input, setInput] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);

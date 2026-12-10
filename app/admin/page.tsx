@@ -105,7 +105,7 @@ export default async function AdminDashboardPage() {
               >
                 {order.publicId}
               </Link>,
-              order.organisation.orgName || '—',
+              order.organisation.orgName || ',',
               <StatusPill key={`${order.id}-status`} status={order.status} />,
               formatDate(order.createdAt),
             ])}
@@ -147,7 +147,7 @@ export default async function AdminDashboardPage() {
           rows={recentEnquiries.map((enquiry) => [
             enquiry.source,
             enquiry.name,
-            enquiry.subject || enquiry.company || '—',
+            enquiry.subject || enquiry.company || ',',
             <StatusPill key={`${enquiry.id}-status`} status={enquiry.status} />,
             formatDate(enquiry.createdAt),
           ])}

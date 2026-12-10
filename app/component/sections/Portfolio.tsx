@@ -13,7 +13,7 @@ export function Portfolio() {
           We&apos;ve been building vessels. Here are some of the destinations.
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-on-surface-variant">
-          Real products across healthcare, hospitality, retail and education — not a logo wall.
+          Real products across healthcare, hospitality, retail and education , not a logo wall.
           Authentic screenshots will land here as assets are prepared.
         </p>
 
@@ -39,7 +39,7 @@ export function Portfolio() {
                 </h3>
                 <p className="mt-2 text-sm text-on-surface-variant">
                   Organisations in {product.industryLabel.toLowerCase()} needed operational systems
-                  built around how they actually work — not generic tools forced into the wrong shape.
+                  built around how they actually work , not generic tools forced into the wrong shape.
                 </p>
                 <h3 className="mt-6 font-display text-xl font-semibold text-on-surface">
                   What Vessel engineered

@@ -66,7 +66,7 @@ export const FLEET: CatalogueProduct[] = [
     industryLabel: 'Healthcare',
     tagline: 'Hospital and clinic operations',
     description:
-      'Complete hospital and clinic management — patients, wards, billing, and clinical workflows.',
+      'Complete hospital and clinic management , patients, wards, billing, and clinical workflows.',
     appDomain: 'helty.app',
     available: true,
     filterTags: ['Healthcare', 'All products'],

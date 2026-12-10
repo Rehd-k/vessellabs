@@ -17,12 +17,12 @@ export default async function AdminContractsPage() {
   const rows = await Promise.all(
     contracts.map(async (contract) => {
       const base = serializeContract(contract);
-      let orgName = '—';
+      let orgName = ',';
       let orderPublicId: string | null = null;
-      let productName = '—';
+      let productName = ',';
       try {
         const order = await getOrderById(contract.orderId);
-        orgName = order.orgName || '—';
+        orgName = order.orgName || ',';
         orderPublicId = order.publicId;
         productName = getProductById(order.productId)?.name ?? order.productId;
       } catch {
@@ -59,7 +59,7 @@ export default async function AdminContractsPage() {
               {contract.orderPublicId}
             </Link>
           ) : (
-            '—'
+            ','
           ),
         ])}
       />
